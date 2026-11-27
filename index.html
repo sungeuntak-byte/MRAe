@@ -1521,6 +1521,8 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.27 (42)</h4>
+      <p>· 키보드가 떠 있을 때 폰의 뒤로 가기를 누르면 키보드만 내려가요. 메모나 수정 화면이 닫히지 않아요.</p>
       <h4>2026.11.27 (41)</h4>
       <p>· 키보드로 글을 골라 키보드가 내려가도, 고른 글이 있으면 도구 줄이 남아 있어요.<br>
       · ‘입력 끔’을 누르면 도구 줄도 함께 내려가고, 본문을 다시 톡 치거나 글을 고르면 떠요.<br>
@@ -3372,6 +3374,9 @@ function edPanel(open){ const pn=document.getElementById('edPn'), h=edHost(); co
   if(ED.typing){ h.setAttribute('inputmode',open?'none':'text'); h.blur(); setTimeout(()=>{ h.focus({preventScroll:true}); if(o) edSetSel(o); },40); } }
 let _edBH=0,_edBW=0;
 function edBaseH(){ const w=innerWidth, H=Math.max(innerHeight,(window.visualViewport||{}).height||0); if(w!==_edBW){ _edBW=w; _edBH=H; } else if(H>_edBH) _edBH=H; return _edBH; }
+function kbNow(){ const vv=window.visualViewport; return (edBaseH()-(vv?vv.height:innerHeight))>120; }
+window._kbWas=false; window._kbDownAt=0;
+(window.visualViewport||window).addEventListener('resize',()=>{ try{ const k=kbNow(); if(window._kbWas&&!k) window._kbDownAt=Date.now(); window._kbWas=k; }catch(e){} });
 window.addEventListener('resize',()=>{ try{ edBaseH(); }catch(e){} }); try{ edBaseH(); }catch(e){}
 function edTypingReset(){ ED.typing=true; ['exEd','mwText'].forEach(id=>{ const h=document.getElementById(id); if(h) h.setAttribute('inputmode','text'); }); const k=document.getElementById('edKbd'); if(k){ k.classList.add('on'); k.setAttribute('aria-label','입력 중 (누르면 키보드 끔)'); } }
 function edPlace(){ const tb=document.getElementById('edTb'), pn=document.getElementById('edPn'); if(!tb) return; const R=document.documentElement.style;
@@ -5340,6 +5345,7 @@ function ieOnState(){
       const st=ev.state; gd=(st&&st.mrae==='guard')?(st.n||0):0;
       if(exiting){ if(gd>0) history.go(-gd); else history.back(); return; }
       if(fading){ guard(); return; }
+      { const ae=document.activeElement; const typing=ae&&(ae.isContentEditable||/^(INPUT|TEXTAREA)$/.test(ae.tagName)); if(typing&&(kbNow()||Date.now()-(window._kbDownAt||0)<600)){ try{ ae.blur(); }catch(e){} guard(); return; } }
       const prevArmed=(armed>(window._navAt||0))?armed:0; armed=0;
       const open=document.querySelector('.modal-bg.show');
       if(open){ open.classList.remove('show'); guard(); return; }
@@ -5511,7 +5517,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.27-41';
+const APP_VERSION='2026.11.27-42';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
