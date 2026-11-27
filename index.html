@@ -120,6 +120,12 @@ html[data-mode=dark] .notice{background:#3A3936;border-color:#4A4945;color:#E8E6
 .edpop .fcb{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--beige);background:var(--surface);border-radius:8px;padding:6px 6px;font-size:11.5px;color:var(--text);}
 .edpop .fcb.on{border-color:var(--btn);box-shadow:inset 0 0 0 1px var(--btn);}
 .edpop .fcb i{width:18px;height:18px;border-radius:50%;display:block;}
+.advopt{margin:10px 0 4px;border-top:1px solid var(--beige);padding-top:8px;}
+.advopt summary{font-size:14px;font-weight:700;color:var(--brown);cursor:pointer;padding:6px 0;}
+body{word-break:keep-all;overflow-wrap:break-word;}
+.modal h3,.modal .hint,#confirmMsg,#toast,.tip,.tipbox,.ocrstatus,.drtag,.empty,.actsub,#actSub,.edpop .lab,.guidebody p,.noticebody p,.cardsub,.optgroup,.ocropt{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;}
+.modal h3,#confirmMsg,#toast,.tip,#actTitle,#actSub,.empty{text-wrap:balance;}
+#confirmMsg,#toast,#drSub{white-space:pre-line;}
 .ainext{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
 .ainext:empty{display:none;}
 .aibar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:58;display:none;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--beige);border-radius:16px;padding:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);}
@@ -1498,6 +1504,10 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.27 (37)</h4>
+      <p>· 안내 문구와 확인 질문이 단어 중간에서 끊기지 않게 하고, 두 문장이면 문장마다 줄을 바꿔요.<br>
+      · 새 발췌문의 세부 설정을 줄였어요. 발췌한 날짜 · 바로 자르기 · 원본 사진 보관만 보이고, 나머지는 ‘고급 설정’ 안에 있어요. 문단 들여쓰기와 소제목은 편집 도구(⋯ › 문단 모양 · 단계)에서 바꿔요.<br>
+      · 문단 모양 창 제목에 ‘이 문단’ 또는 ‘고른 문단 N개’가 보여서 어디에 적용되는지 알 수 있어요.</p>
       <h4>2026.11.27 (36)</h4>
       <p>· ‘오늘의 한 문장’을 ‘오늘의 문장’으로 바꾸고, 카드 위 줄을 ‘오늘의 문장 · 날짜 · 핵심 문장 ›’으로 정리했어요. 문장을 큰따옴표로 묶지 않아요.<br>
       · 핵심 문장 모아 보기: 제목 옆 숫자를 없애고, 오른쪽 위 정렬에서 담은 순서(기본) · 책별 · 책장별 · 랜덤 · 직접 지정을 고를 수 있어요.<br>
@@ -1777,28 +1787,27 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
 <div class="modal-bg" id="exOptBg" onclick="closeOnBg(event,'exOptBg')">
   <div class="modal"><button class="xbtn ok" aria-label="완료" onclick="closeModal('exOptBg')">✓</button>
     <h3>세부 설정</h3>
-    <div class="optgroup">사진 · 글자 인식 <span>(모든 발췌문에 적용)</span></div>
+    <label for="exDate">발췌한 날짜</label>
+    <input type="date" id="exDate">
+    <div class="optgroup">사진 <span>(모든 발췌문에 적용)</span></div>
     <label class="ocropt"><input type="checkbox" id="autoCrop" onchange="DATA.settings.autoCrop=this.checked;save();"> 사진을 추가하면 바로 자르기 화면 열기</label>
+    <label class="ocropt"><input type="checkbox" id="keepPhotos" onchange="DATA.settings.keepPhotos=this.checked;save();"> 원본 사진 보관 (나중에 글자와 대조해 볼 수 있어요)</label>
+    <div class="hint" id="photoHint">글자 인식은 나중에 해도 괜찮아요. 본문을 비워 두고 저장하면 사진만 안전하게 보관돼요.</div>
+    <details class="advopt"><summary>고급 설정</summary>
+    <div class="hint" style="margin:2px 0 6px;">보통은 그대로 두면 돼요.</div>
     <label class="ocropt"><input type="checkbox" id="ocrEnhance" onchange="DATA.settings.ocrEnhance=this.checked;save();"> 사진 보정 (그림자·흐림 완화) 후 인식</label>
     <label class="ocropt"><input type="checkbox" id="ocrJamo" onchange="DATA.settings.ocrJamo=this.checked;save();"> 자음·모음만 찍힌 낱자 자동 제거</label>
     <label class="ocropt"><input type="checkbox" id="quoteRound" onchange="DATA.settings.quoteRound=this.checked;save();"> 따옴표 둥글게 (직접 입력한 " ' 를 “ ” ‘ ’ 로 바꿔요)</label>
-    <div class="ocropt" style="display:block;"><span style="font-size:14px;">AI에 공유해 추출 — 보낼 AI</span><select id="aiSetSel" onchange="DATA.settings.aiApp=this.value;save();"><option value="">매번 물어보기</option><option value="chatgpt">챗GPT</option><option value="gemini">제미나이</option><option value="claude">클로드</option></select></div>
+    <div class="ocropt" style="display:none;"><span style="font-size:14px;">AI에 공유해 추출 — 보낼 AI</span><select id="aiSetSel" onchange="DATA.settings.aiApp=this.value;save();"><option value="">매번 물어보기</option><option value="chatgpt">챗GPT</option><option value="gemini">제미나이</option><option value="claude">클로드</option></select></div>
     <label class="ocropt"><input type="checkbox" id="ocrEngAuto" onchange="DATA.settings.ocrEngAuto=this.checked;save();"> 글자 인식 뒤 영어 보정 자동 실행 (시간이 더 걸려요)</label>
-    <label class="ocropt"><input type="checkbox" id="keepPhotos" onchange="DATA.settings.keepPhotos=this.checked;save();"> 원본 사진 보관 (나중에 글자와 대조해 볼 수 있어요)</label>
-    <div class="hint" id="photoHint">글자 인식은 나중에 해도 괜찮아요. 본문을 비워 두고 저장하면 사진만 안전하게 보관돼요.</div>
-    <div class="optgroup">이 발췌문</div>
-    <label class="ocropt"><input type="checkbox" id="exIndent"> 문단 첫 글자 들여쓰기</label>
-    <label class="ocropt"><input type="checkbox" id="exHead"> 소제목 자동 인식 (굵고 조금 크게, 들여쓰기 없음)</label>
-    <label for="exDate">발췌한 날짜</label>
-    <input type="date" id="exDate">
+    </details>
+    <div style="display:none"><input type="checkbox" id="exIndent"><input type="checkbox" id="exHead"></div>
   </div>
 </div>
 <div class="modal-bg" id="ieOptBg" onclick="closeOnBg(event,'ieOptBg')">
   <div class="modal"><button class="xbtn ok" aria-label="완료" onclick="closeModal('ieOptBg')">✓</button>
     <h3>세부 설정</h3>
-    <div class="optgroup">이 발췌문</div>
-    <label class="ocropt"><input type="checkbox" id="ieIndent"> 문단 첫 글자 들여쓰기</label>
-    <label class="ocropt"><input type="checkbox" id="ieHead"> 소제목 자동 인식 (굵고 조금 크게, 들여쓰기 없음)</label>
+    <div style="display:none"><input type="checkbox" id="ieIndent"><input type="checkbox" id="ieHead"></div>
     <label for="ieDate">발췌한 날짜</label>
     <input type="date" id="ieDate">
   </div>
@@ -2232,7 +2241,7 @@ function buildNavRows(){
 function enterLibrary(){ navStack=['library']; fwdStack=[]; show('library'); }
 function showToast(msg){
   const t = document.getElementById('toast');
-  t.textContent = msg;
+  t.textContent = sentLines(msg);
   t.classList.add('show');
   clearTimeout(window._toastT);
   window._toastT = setTimeout(()=>t.classList.remove('show'), 2200);
@@ -2622,7 +2631,7 @@ function openExcerptEditor(excerptId){
     document.getElementById('exMemo').value = e.memo||'';
     loadSavedPhotos(e);
   }else{
-    document.getElementById('exPage').value=''; document.getElementById('exDate').value=inputDate(Date.now()); document.getElementById('exIndent').checked=(DATA.settings.indentLast!==false); document.getElementById('exHead').checked=(DATA.settings.headLast!==false);
+    document.getElementById('exPage').value=''; document.getElementById('exDate').value=inputDate(Date.now()); document.getElementById('exIndent').checked=(DATA.settings.indentLast!==false); document.getElementById('exHead').checked=false;
     document.getElementById('exTitle').value='';
     document.getElementById('exBody').value='';
     document.getElementById('exMemo').value='';
@@ -3026,8 +3035,9 @@ try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(
 /* ---------- 유틸 ---------- */
 function closeModal(id){ const el=document.getElementById(id); if(!el||!el.classList.contains('show')) return; const m=document.documentElement.getAttribute('data-mode'); if(m==='eink'||m==='colorink'||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ el.classList.remove('show'); return; } el.classList.add('closing'); setTimeout(()=>{ el.classList.remove('show','closing'); },140); }
 function closeOnBg(ev,id){ if(ev.target.id===id) closeModal(id); }
+function sentLines(m){ return String(m||'').replace(/([.?!。])\s+(?=[^\s.)])/g,'$1\n'); }
 function askConfirm(msg,onYes){
-  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmMsg').textContent = sentLines(msg);
   document.getElementById('confirmYesBtn').onclick = ()=>{ closeModal('confirmBg'); onYes(); };
   document.getElementById('confirmBg').classList.add('show');
 }
@@ -3295,7 +3305,7 @@ async function edRun(b){ const c=b.dataset.c; const o=edGetSel()||ED.sel; if(o) 
     return edPop(b,'<div class="lab">단계</div>'+[['H','대제목','font-weight:800;font-size:1.15em'],['h','소제목','font-weight:700'],['n','본문','']].map(([v,t,st])=>'<button class="srow'+(cur===v?' on':'')+'" data-v="'+v+'" style="'+st+'">'+(cur===v?'✓ ':'')+t+'</button>').join(''),p=>p.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{ edPopClose(); edParaSet('hd',()=>({t:x.dataset.v})); })); }
   if(c==='align'){ const cur=(edCur('al')||{}).a||''; return edPop(b,'<div class="lab">정렬</div>'+[['','양쪽 (기본)'],['l','왼쪽'],['c','가운데'],['r','오른쪽']].map(([v,t])=>'<button class="srow'+(cur===v?' on':'')+'" data-v="'+v+'">'+(cur===v?'✓ ':'')+t+'</button>').join(''),p=>p.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{ edPopClose(); const v=x.dataset.v; edParaSet('al',()=>v?{a:v}:null); })); }
   if(c==='para'){ const draw=p=>{ const ix=edCur('ix'), pl=edCur('pl'); const E=edE(); const ind=ix?ix.v!==0:E.indent!==false; const n=pl?pl.v:0;
-      p.innerHTML='<div class="lab">문단 모양</div><div class="prow"><span>첫 줄</span><button data-k="i1" class="'+(ind?'on':'')+'">들여쓰기</button><button data-k="i0" class="'+(!ind?'on':'')+'">없음</button></div><div class="prow"><span>문단 전체</span><button data-k="p-">◀</button><b>'+n+'자</b><button data-k="p+">▶</button></div>';
+      const pc=edParas(ED.sel||{s:0,e:0}).length; p.innerHTML='<div class="lab">문단 모양 · '+(pc>1?'고른 문단 '+pc+'개':'이 문단')+'</div><div class="prow"><span>첫 줄</span><button data-k="i1" class="'+(ind?'on':'')+'">들여쓰기</button><button data-k="i0" class="'+(!ind?'on':'')+'">없음</button></div><div class="prow"><span>문단 전체</span><button data-k="p-">◀</button><b>'+n+'자</b><button data-k="p+">▶</button></div>';
       p.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{ const k=x.dataset.k; if(k==='i1') edParaSet('ix',()=>({v:1})); else if(k==='i0') edParaSet('ix',()=>({v:0})); else { const cur=(edCur('pl')||{}).v||0; const nv=Math.max(0,Math.min(6,cur+(k==='p+'?1:-1))); edParaSet('pl',()=>nv?{v:nv}:null); } draw(p); }); };
     return edPop(b,'',draw); }
   if(c==='gap'){ const draw=p=>{ const r=RS(); p.innerHTML='<div class="lab">간격 · 읽기 설정과 함께 바뀌어요</div><div class="prow"><span>줄 간격</span><button data-k="l-">−</button><b>'+r.line.toFixed(1)+'</b><button data-k="l+">＋</button></div><div class="prow"><span>좌우 여백</span><button data-k="p-">−</button><b>'+(r.pad==null?16:r.pad)+'</b><button data-k="p+">＋</button></div>';
@@ -5384,7 +5394,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.27-36';
+const APP_VERSION='2026.11.27-37';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
