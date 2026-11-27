@@ -212,7 +212,9 @@ textarea{min-height:140px;line-height:1.7;resize:vertical;}
 .btn.danger{background:none;color:var(--danger);border:1px solid var(--danger);}
 .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
   background:var(--brown);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;
-  z-index:20;opacity:0;transition:opacity .25s;pointer-events:none;max-width:85%;text-align:center;}
+  z-index:90;opacity:0;transition:opacity .25s;pointer-events:none;max-width:85%;text-align:center;}
+#excerptEditor.active ~ .toast,body:has(#excerptEditor.active) .toast,body:has(#memoWrite.active) .toast{bottom:calc(30px + var(--tbh,0px));}
+body:has(.modal-bg.show) :is(.edtb,.edpn,.edpop){display:none !important;}
 .toast.show{opacity:1;}
 .modal-bg{position:fixed;inset:0;background:rgba(31,30,29,0.4);display:none;
   align-items:flex-end;z-index:30;}
@@ -683,7 +685,7 @@ html:not([data-mode=eink]) :is(#rTop,#rBot) :is(span,div,b,.ico,svg){color:#F3EE
 #memoWrite .mwbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:480px;margin:0 auto;box-sizing:border-box;padding:12px 18px 28px;}
 #memoWrite .mwta{min-height:160px;}
 #mwTitle{font-size:16.5px;}
-.mwhead{font-size:19px;font-weight:800;color:var(--brown);line-height:1.45;border-left:5px solid var(--btn);padding:2px 0 2px 12px;margin:0 0 12px;word-break:keep-all;}
+.mwhead{font-size:20px;font-weight:800;color:var(--text);line-height:1.45;background:none;border-bottom:1.5px solid var(--beige);padding:2px 2px 10px;margin:0 0 14px;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;}
 html:has(#memoWrite.active){overflow:hidden;}
 .mwta:empty:before{content:attr(data-ph);color:#858279;font-size:14px;}
 .mwq{font-family:var(--rfont);font-size:calc(var(--rsize) + 2px);line-height:1.6;font-weight:600;background:var(--beige);color:var(--text);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
@@ -1517,6 +1519,10 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.27 (39)</h4>
+      <p>· 아래 글쓰기 도구 줄은 키보드가 올라올 때만 함께 떠요. ‘입력 끔’일 때는 본문을 톡 치거나 글을 고르면 떠요.<br>
+      · 저장·안내 문구와 확인 창이 도구 줄에 가려지지 않아요.<br>
+      · 메모 화면 제목을 ‘메모’로 통일하고, 위쪽에 「발췌문 제목」 또는 “고른 글”에 대한 메모라고 보여 줘요. 길면 두 줄로 줄이고, 누르면 펼쳐져요.</p>
       <h4>2026.11.27 (38)</h4>
       <p>· 읽다가 ‘본문 수정’을 누르면 새 발췌문과 같은 편집 화면이 열려요. 읽던 곳 근처에서 시작하고, 사진·글자 인식은 ‘원문 사진 ›’ 한 줄로 접혀 있어요. 저장하면 읽던 화면으로 돌아가요.<br>
       · 메모 쓰기도 같은 도구 줄과 ⋯ 패널을 써요. 메모 보기에서도 쓴 모양 그대로 보여요.<br>
@@ -2194,7 +2200,7 @@ function introLayout(){ try{ const I=document.getElementById('intro'); if(!I||!I
  }catch(e){} }
 window.addEventListener('resize',introLayout); try{ document.fonts&&document.fonts.ready.then(introLayout); }catch(e){} setTimeout(introLayout,60);
 function show(screenId){
-  if(screenId==='memoWrite') ED.ctx=ED_MW; else if(screenId==='excerptEditor') ED.ctx=ED_EX;
+  if(screenId==='memoWrite') ED.ctx=ED_MW; else if(screenId==='excerptEditor') ED.ctx=ED_EX; ED.engaged=false; try{ document.getElementById('edPn').classList.remove('show'); }catch(e){}
   if(screenId==='intro') setTimeout(introLayout,40);
   setTimeout(()=>{ try{ edPlace(); }catch(e){} },60);
   try{ imBarHide(); }catch(x){}
@@ -3333,7 +3339,8 @@ function edBuild(){ const tb=document.getElementById('edTb'), pn=document.getEle
   edBind(document.getElementById('exEd')); edBind(document.getElementById('mwText'));
   document.getElementById('exIndent').addEventListener('change',()=>edRender(true)); document.getElementById('exHead').addEventListener('change',()=>edRender(true));
 }
-document.addEventListener('selectionchange',()=>{ const h=edHost(); if(!h||!edScrActive()) return; const o=edGetSel(); if(o) ED.sel=o; edState(); });
+document.addEventListener('selectionchange',()=>{ const h=edHost(); if(!h||!edScrActive()) return; const o=edGetSel(); if(o) ED.sel=o; const sl=window.getSelection(); const inH=!!(sl&&sl.rangeCount&&h.contains(sl.anchorNode)); if(inH!==!!ED.engaged){ ED.engaged=inH; edPlace(); } edState(); });
+document.addEventListener('focusin',()=>setTimeout(()=>{ try{ edPlace(); }catch(e){} },60)); document.addEventListener('focusout',()=>setTimeout(()=>{ try{ edPlace(); }catch(e){} },60));
 function phFoldLabel(){ const b=document.getElementById('phFold'); if(!b) return; const n=photos.filter(p=>p.id).length; const open=document.getElementById('excerptEditor').classList.contains('phopen'); b.textContent=(open?'▾ ':'▸ ')+(n?'원문 사진 '+n+'장 · 글자 인식':'사진 추가 · 글자 인식'); }
 function phFoldToggle(){ document.getElementById('excerptEditor').classList.toggle('phopen'); phFoldLabel(); }
 function readerPos(){ try{ const host=document.getElementById('readerBody'); const ys=[0.3,0.45,0.2]; for(const f of ys){ const r=document.caretRangeFromPoint?document.caretRangeFromPoint(innerWidth/2,innerHeight*f):null; if(r&&host.contains(r.startContainer)){ const pre=document.createRange(); pre.selectNodeContents(host); pre.setEnd(r.startContainer,r.startOffset); return pre.toString().length; } } }catch(e){} return 0; }
@@ -3351,9 +3358,14 @@ function edBind(h){ if(!h||h.dataset.edb) return; h.dataset.edb='1';
 function edKbdToggle(){ ED.typing=!ED.typing; const h=edHost(); h.setAttribute('inputmode',ED.typing?'text':'none'); const k=document.getElementById('edKbd'); k.classList.toggle('on',ED.typing); k.setAttribute('aria-label',ED.typing?'입력 중 (누르면 키보드 끔)':'입력 끔 (누르면 키보드 켬)'); showToast(ED.typing?'입력을 켰어요.':'입력을 껐어요. 키보드 없이 글을 고르고 서식만 바꿀 수 있어요.'); const o=ED.sel; h.blur(); setTimeout(()=>{ h.focus({preventScroll:true}); if(o) edSetSel(o); },40); }
 function edPanel(open){ const pn=document.getElementById('edPn'), h=edHost(); const o=edGetSel()||ED.sel; pn.classList.toggle('show',open); edPopClose(); edPlace(); edState();
   if(ED.typing){ h.setAttribute('inputmode',open?'none':'text'); h.blur(); setTimeout(()=>{ h.focus({preventScroll:true}); if(o) edSetSel(o); },40); } }
-function edPlace(){ const tb=document.getElementById('edTb'), pn=document.getElementById('edPn'); if(!tb) return; const on=edScrActive()&&!document.querySelector('.modal-bg.show'); pn.classList.toggle('mw',ED.ctx===ED_MW); tb.classList.toggle('show',on); if(!on){ pn.classList.remove('show'); edPopClose(); return; }
-  const vv=window.visualViewport; const kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0; const ph=pn.classList.contains('show')?pn.offsetHeight:0;
-  pn.style.bottom=kb+'px'; tb.style.bottom=(kb+ph)+'px'; document.documentElement.style.setProperty('--edpn',ph+'px'); }
+function edPlace(){ const tb=document.getElementById('edTb'), pn=document.getElementById('edPn'); if(!tb) return; const R=document.documentElement.style;
+  const vv=window.visualViewport; const kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0; const h=edHost();
+  const kbUp=kb>120||!!window._kbFake; const pnOpen=pn.classList.contains('show');
+  const touched=ED.typing?(kbUp&&h&&document.activeElement===h):!!ED.engaged;
+  const on=edScrActive()&&!document.querySelector('.modal-bg.show')&&(pnOpen||touched); pn.classList.toggle('mw',ED.ctx===ED_MW); tb.classList.toggle('show',on);
+  if(!on){ pn.classList.remove('show'); edPopClose(); R.setProperty('--edpn','0px'); R.setProperty('--tbh','0px'); return; }
+  const ph=pn.classList.contains('show')?pn.offsetHeight:0;
+  pn.style.bottom=kb+'px'; tb.style.bottom=(kb+ph)+'px'; R.setProperty('--edpn',ph+'px'); R.setProperty('--tbh',(kb+ph+tb.offsetHeight)+'px'); }
 (window.visualViewport||window).addEventListener('resize',()=>{ try{ edPlace(); }catch(e){} });
 setInterval(()=>{ try{ const m=!!document.querySelector('.modal-bg.show'); if(m!==window._edMod){ window._edMod=m; edPlace(); } }catch(e){} },400); (window.visualViewport||window).addEventListener('scroll',()=>{ try{ edPlace(); }catch(e){} });
 function edPopClose(){ const p=document.getElementById('edPop'); if(p){ p.classList.remove('show'); p.innerHTML=''; } ED.popOwner=null; }
@@ -4505,10 +4517,14 @@ function memoModel(e,k){ return Object.assign({body:mkText(e,k),marks:mkGet(e,k)
 function showMemoModal(q,text){
   _mwSnap=null; const whole=(memoEditing.id==='__page'); const e=curEx(); buildMwTools();
   applyReading();
-  document.getElementById('mwTitle').textContent=whole?'전체 메모':'부분 메모';
+  document.getElementById('mwTitle').textContent='메모';
   const hd=document.getElementById('mwHead'), qt=document.getElementById('mwQuote');
-  if(whole){ hd.style.display='none'; const tt=(e&&e.title)||''; qt.style.display=tt?'':'none'; qt.textContent=tt; }
-  else { hd.style.display=''; const fw=firstWords(q); hd.textContent='“'+fw+'”에 대한 메모'; const same=(fw===q.replace(/\s+/g,' ').trim()); qt.style.display=same?'none':''; qt.textContent='“'+(q.length>160?q.slice(0,160)+'…':q)+'”'; }
+  qt.style.display='none'; hd.style.display=''; hd.classList.remove('open');
+  const inner=whole?(((e&&e.title)||'').trim()||firstWords((e&&e.body)||'')||'제목 없음'):q.replace(/\s+/g,' ').trim();
+  const L=whole?['「','」에 대한 메모']:['“','”에 대한 메모']; hd._full=L[0]+inner+L[1];
+  hd._fit=()=>{ hd.textContent=hd._full; if(hd.classList.contains('open')) return; const lh=parseFloat(getComputedStyle(hd).lineHeight)||29; if(hd.scrollHeight<=lh*2.3+14) return; let lo=1, hi=inner.length;
+    while(lo<hi){ const m=(lo+hi+1)>>1; hd.textContent=L[0]+inner.slice(0,m).trim()+'…'+L[1]; if(hd.scrollHeight<=lh*2.3+14) lo=m; else hi=m-1; } hd.textContent=L[0]+inner.slice(0,lo).trim()+'…'+L[1]; };
+  hd.onclick=()=>{ hd.classList.toggle('open'); hd._fit(); }; setTimeout(()=>{ try{ hd._fit(); }catch(x){} },30);
   const marks=whole?((e&&e.memoMarks)||[]):(memoEditing.id?(((e.marks||[]).find(x=>x.id===memoEditing.id)||{}).hm||[]):[]);
   const ed=document.getElementById('mwText'); const mf=whole?((e&&e.memoFmt)||{}):(memoEditing.id?(((e.marks||[]).find(x=>x.id===memoEditing.id)||{}).hf||{}):{});
   _mwF=Object.assign({marks:cl(marks),base:text||''},{hd:cl(mf.hd),al:cl(mf.al),ix:cl(mf.ix),ls:cl(mf.ls),qt:cl(mf.qt),pl:cl(mf.pl)}); ED.ctx=ED_MW; try{ edBuild(); ED.undo=[]; ED.redo=[]; ED.sel=null; edRender(false); }catch(x){}
@@ -5477,7 +5493,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.27-38';
+const APP_VERSION='2026.11.27-39';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
