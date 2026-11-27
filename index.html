@@ -84,6 +84,10 @@ html[data-mode=dark] .notice{background:#3A3936;border-color:#4A4945;color:#E8E6
 .pvbot button{white-space:nowrap;flex:0 0 auto;padding-left:10px !important;padding-right:10px !important;}
 .pvbot{flex-wrap:nowrap;overflow-x:auto;gap:6px;}
 .aiRem{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--brown);padding:10px 4px 0;}
+.ocrrow{display:flex !important;gap:8px;}
+.ocrrow .btn{white-space:nowrap;padding-left:6px !important;padding-right:6px !important;font-size:15px;min-width:0;}
+#ocrBtn{flex:0 0 38%;}
+#aiExBtn{flex:1 1 auto;}
 .drtag{font-size:11.5px;color:var(--ic2,#8C7D6E);min-height:15px;margin-bottom:8px;}
 .ocrstatus{font-size:13px;color:var(--brown);margin-top:8px;min-height:18px;}
 .logo{font-weight:800;font-size:44px;color:var(--brown);letter-spacing:1px;position:relative;display:inline-block;}
@@ -885,8 +889,8 @@ html[data-theme=mocha]:not([data-mode=eink]) .tdband{--rcbg:#353029;--cdbd:#4A42
 #excerptEditor .photobtns .btn{padding:14px 10px;font-size:16px;}
 #excerptEditor .thumbs{margin:12px 0;}
 .ocrrow{display:flex;gap:8px;margin-top:8px;}
-.ocrrow #ocrBtn{flex:1.4;width:auto;padding:14px 8px;font-size:16px;}
-.ocrrow #aiExBtn{flex:1;width:auto;padding:14px 6px;font-size:15px;}
+.ocrrow #ocrBtn{flex:0 0 36%;width:auto;padding:14px 6px;font-size:15px;}
+.ocrrow #aiExBtn{flex:1 1 auto;width:auto;padding:14px 6px;font-size:14.5px;}
 .ocrrow #aiExBtn.dim{opacity:.45;}
 #excerptEditor #engBtn,#excerptEditor #ocrCancelBtn{padding:13px;}
 .edhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:26px 0 4px;position:sticky;top:calc(57px + env(safe-area-inset-top,0px));z-index:6;background:var(--ivory);padding:8px 18px 6px;margin-left:-18px;margin-right:-18px;}
@@ -1848,9 +1852,9 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
 <div class="aibar" id="aiBar"><button type="button" class="btn primary" onclick="aiPaste()">추출 결과 붙여넣기</button><button type="button" class="aibx" aria-label="닫기" onclick="aiBarHide()">✕</button></div>
 <div class="modal-bg" id="aiCoachBg">
   <div class="modal"><button class="xbtn" aria-label="닫기" onclick="closeModal('aiCoachBg')">✕</button>
-    <h3>AI에 공유해 추출하는 방법</h3>
-    <ol class="aicoach"><li>공유창에서 <b id="aiCoachApp">AI 앱</b>을 골라요. 첫 화면에 없으면 <b>더보기</b>를 눌러요.</li><li>AI 앱의 입력칸을 누르고, 키보드 위에 뜨는 <b>복사해 둔 지침</b>을 눌러 붙여 넣은 뒤 보내요.</li><li>결과를 <b>복사</b>하고 MRAe로 돌아와 <b>추출 결과 붙여넣기</b>를 눌러요.</li></ol>
-    <div class="btnrow"><button class="btn ghost" onclick="aiCoachGo(true)">다시 보지 않기</button><button class="btn primary" onclick="aiCoachGo(false)">보내기</button></div>
+    <h3>AI에 공유해 추출하기</h3>
+    <ol class="aicoach"><li>공유창에서 추출에 쓸 <b>AI 앱</b>을 골라요</li><li>입력칸에 <b>지침을 붙여 넣어</b> 보내요</li><li>결과를 <b>복사</b>해 돌아와요</li></ol>
+    <button class="btn primary" style="width:100%" onclick="aiCoachGo()">보내기</button>
   </div>
 </div>
 <div class="modal-bg" id="draftBg">
@@ -3263,8 +3267,8 @@ function renderPhotos(){
   if(photos.length){ const ad=document.createElement('div'); ad.className='thumb add'; ad.setAttribute('role','button'); ad.setAttribute('aria-label','사진 더 촬영'); ad.textContent='+'; ad.onclick=()=>document.getElementById('camInput').click(); wrap.appendChild(ad); }
   const nck=photos.filter(p=>p.ocr).length, ob=document.getElementById('ocrBtn');
   { const eb=document.getElementById('engBtn'); if(eb) eb.style.display=photos.some(p=>p.done||p.kw)?'block':'none'; }
-  { const ar=document.getElementById('aiExBtn'); if(ar){ ar.style.display=''; ar.classList.toggle('dim',!nck); } }
-  ob.style.display=''; ob.innerHTML='글자 인식'+(photos.length?'<span class="ckn">'+CKSVG2+nck+'</span>':''); ob.classList.toggle('dim',!nck);
+  { const ar=document.getElementById('aiExBtn'); if(ar){ ar.style.display=''; ar.classList.toggle('dim',!nck); ar.textContent=(nck?nck+'장 ':'')+'AI에 공유해 추출 ✦'; } }
+  ob.style.display=''; ob.textContent=(nck?nck+'장 ':'')+'글자 인식'; ob.classList.toggle('dim',!nck);
 }
 function loadTesseract(){
   return new Promise((resolve,reject)=>{
@@ -3645,34 +3649,32 @@ function aiExtract(){
   const targets=photos.filter(p=>p.ocr);
   if(!targets.length){ showToast('AI에 보낼 사진을 먼저 체크해 주세요.'); return; }
   const start=k=>{ const bt=[]; for(let i=0;i<targets.length;i+=AI_MAX) bt.push(targets.slice(i,i+AI_MAX)); AIS={k,all:targets.slice(),batches:bt,bi:0,seg:{},ins:null,await:false}; targets.forEach(p=>{ p.ai=null; }); aiCoachOpen(); };
-  const k0=DATA.settings.aiApp;
-  if(k0&&AI_APPS[k0]){ start(k0); return; }
-  openActionSheet('어느 AI로 보낼까요?','사진을 공유창으로 보내요.',Object.keys(AI_APPS).map(k=>({label:AI_APPS[k].n,fn:()=>{ const c=document.getElementById('aiRemCk'); if(c&&c.checked){ DATA.settings.aiApp=k; save(); } start(k); }})));
-  const l=document.getElementById('actList'); const lb=document.createElement('label'); lb.className='aiRem'; lb.innerHTML='<input type="checkbox" id="aiRemCk"> 다음부터 묻지 않기 (설정에서 바꿀 수 있어요)'; l.appendChild(lb);
+  start(DATA.settings.aiApp||'');
 }
-function aiCoachOpen(){ if(DATA.settings.aiCoachOff){ aiSendBatch(); return; } document.getElementById('aiCoachApp').textContent=AI_APPS[AIS.k].n; document.getElementById('aiCoachBg').classList.add('show'); }
-function aiCoachGo(off){ if(off){ DATA.settings.aiCoachOff=true; save(); } closeModal('aiCoachBg'); aiSendBatch(); }
+function aiCoachOpen(){ if(DATA.settings.aiCoachOff){ aiSendBatch(); return; } document.getElementById('aiCoachBg').classList.add('show'); }
+function aiCoachGo(){ DATA.settings.aiCoachOff=true; save(); closeModal('aiCoachBg'); aiSendBatch(); }
+const aiName=()=>(AIS&&AI_APPS[AIS.k])?AI_APPS[AIS.k].n:'AI 앱';
 function aiNum(p){ return AIS?AIS.all.indexOf(p)+1:0; }
 async function aiSendBatch(){
-  if(!AIS) return; const st=document.getElementById('ocrStatus'); const A=AI_APPS[AIS.k]; const b=AIS.batches[AIS.bi]; if(!b||!b.length) return;
+  if(!AIS) return; const st=document.getElementById('ocrStatus'); const A=AI_APPS[AIS.k]||null; const b=AIS.batches[AIS.bi]; if(!b||!b.length) return;
   const N=AIS.all.length; const pr=aiPrompt(b.length,true);
   try{ await navigator.clipboard.writeText(pr); }catch(x){}
   let files=[]; try{ files=await Promise.all(b.map(async p=>aiStamp(await aiFile(p),aiNum(p),N))); }catch(x){ showToast('사진을 읽지 못했어요.'); return; }
   const nums=b.map(aiNum); const rng=nums.length>1?(nums[0]+'~'+nums[nums.length-1]+'번'):(nums[0]+'번');
   const done=()=>{ b.forEach(p=>{ if(p.ai!=='done') p.ai='sent'; }); AIS.await=true; renderPhotos(); document.getElementById('aiNext').innerHTML='';
-    st.textContent=A.n+'에 사진 '+rng+(AIS.batches.length>1?' (묶음 '+(AIS.bi+1)+'/'+AIS.batches.length+')':'')+'을 보냈어요. 입력칸에 복사해 둔 지침을 붙여 넣어 보내고, 결과를 복사해 돌아와 [추출 결과 붙여넣기]를 눌러요.'; };
+    st.textContent='사진 '+rng+(AIS.batches.length>1?' (묶음 '+(AIS.bi+1)+'/'+AIS.batches.length+')':'')+'을 보냈어요. AI 앱에서 지침을 붙여 넣어 보내고, 결과를 복사해 돌아오세요.'; };
   try{
     if(navigator.canShare&&navigator.canShare({files:files})&&navigator.share){ await navigator.share({files:files,text:pr,title:'글자 옮기기'}); done(); return; }
   }catch(e){ if(e&&e.name==='AbortError'){ st.textContent='보내기를 취소했어요.'; return; } }
-  try{ window.open(A.url,'_blank'); }catch(x){}
+  try{ if(A) window.open(A.url,'_blank'); }catch(x){}
   b.forEach(p=>{ if(p.ai!=='done') p.ai='sent'; }); AIS.await=true; renderPhotos();
-  st.textContent='이 기기에서는 사진을 바로 보낼 수 없어요. '+A.n+'이 열리면 갤러리에서 사진을 직접 붙이고, 복사해 둔 지침을 붙여 넣어 보내세요. 결과를 복사한 뒤 돌아와 [추출 결과 붙여넣기]를 눌러 주세요.';
+  st.textContent='이 기기에서는 사진을 바로 보낼 수 없어요. AI 앱을 열어 갤러리에서 사진을 직접 붙이고, 복사해 둔 지침을 붙여 넣어 보내세요. 결과를 복사한 뒤 돌아와 [추출 결과 붙여넣기]를 눌러 주세요.';
 }
 function aiBarHide(){ document.getElementById('aiBar').classList.remove('show'); }
 document.addEventListener('visibilitychange',()=>{ try{ if(document.visibilityState==='visible'&&AIS&&AIS.await&&edActive()) document.getElementById('aiBar').classList.add('show'); }catch(e){} });
 function aiSeam(a,b){ return /[.?!。」』”’")\]]\s*$/.test(a)?'\n\n':(/^\s*[가-힣A-Za-z0-9]/.test(b)?' ':'\n'); }
 function aiCompose(){ const ks=Object.keys(AIS.seg).map(Number).sort((a,b)=>a-b); let out=''; ks.forEach(n=>{ const t=AIS.seg[n].trim(); if(!t) return; out=out?out+aiSeam(out,t)+t:t; }); return out; }
-function aiParse(t){ const re=/^[ \t]*\**\[?\s*MRAe\s*사진\s*(\d+)\s*\/\s*(\d+)\s*\]?\**[ \t]*$/gm; const hits=[]; let m; while((m=re.exec(t))) hits.push({n:+m[1],s:m.index,e:m.index+m[0].length});
+function aiParse(t){ const re=/[*_`\\]*\\?[\[［(（]?\s*M\s*R\s*A\s*e?\s*(?:사\s*진)?\s*[:#-]?\s*(\d{1,2})\s*[\/／]\s*(\d{1,2})\s*\\?[\]］)）]?[*_`]*[ \t]*:?[ \t]*\n?/gi; const hits=[]; let m; while((m=re.exec(t))) hits.push({n:+m[1],s:m.index,e:m.index+m[0].length});
   if(!hits.length) return null; const out={}; hits.forEach((h,i)=>{ const end=i+1<hits.length?hits[i+1].s:t.length; out[h.n]=((out[h.n]?out[h.n]+'\n':'')+t.slice(h.e,end)).trim(); }); return out; }
 function aiInsert(text,mode){
   const ta=document.getElementById('exBody'); const cur=ta.value; const tg=AIS?AIS.all.filter(p=>p.ai==='done'):photos.filter(p=>p.ocr);
@@ -5205,7 +5207,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.27-33';
+const APP_VERSION='2026.11.27-34';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
