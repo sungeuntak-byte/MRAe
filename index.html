@@ -70,6 +70,7 @@ html[data-mode=dark] .notice{background:#3A3936;border-color:#4A4945;color:#E8E6
 .thumb button.crop{right:auto;left:2px;display:flex;align-items:center;justify-content:center;padding:0;}
 .thumb button{position:absolute;top:2px;right:2px;background:rgba(31,30,29,.75);color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:13px;cursor:pointer;}
 .photobtns{display:flex;gap:10px;margin-top:6px;}
+.drtag{font-size:11.5px;color:var(--ic2,#8C7D6E);min-height:15px;margin-bottom:8px;}
 .ocrstatus{font-size:13px;color:var(--brown);margin-top:8px;min-height:18px;}
 .logo{font-weight:800;font-size:44px;color:var(--brown);letter-spacing:1px;position:relative;display:inline-block;}
 .logo .e{color:var(--terracotta);font-size:0.65em;position:relative;top:-4px;margin-left:2px;}
@@ -1118,7 +1119,7 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <button class="btn primary ibtn" onclick="saveExcerpt()" aria-label="저장"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
   </div></div>
   <div class="fixspacer"></div>
-  <div class="cardsub" id="exBookLabel" style="margin-bottom:10px;"></div>
+  <div class="cardsub" id="exBookLabel" style="margin-bottom:2px;"></div><div class="drtag" id="exDraftTag"></div>
   <label>쪽</label>
   <div class="pgrow"><input type="text" id="exPage" inputmode="numeric" autocomplete="off" placeholder="예: 48 또는 48-49"><span class="pgseg" id="exPageMode"><button type="button" data-m="num" onclick="pgPick('exPage',true)">123</button><button type="button" data-m="txt" onclick="pgPick('exPage',false)">가</button></span></div>
   <label>발췌문 제목</label>
@@ -1829,6 +1830,16 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <div id="memoListBody"></div>
   </div>
 </div>
+<div class="modal-bg" id="draftBg">
+  <div class="modal"><button class="xbtn" aria-label="나중에" onclick="closeModal('draftBg')">✕</button>
+    <h3>작성 중이던 발췌문이 있어요</h3>
+    <div class="hint" id="drSub" style="margin:-4px 0 12px;"></div>
+    <div class="btnrow">
+      <button class="btn ghost" onclick="draftDiscard()">버리기</button>
+      <button class="btn primary" onclick="draftResume()">이어하기</button>
+    </div>
+  </div>
+</div>
 <div class="modal-bg" id="confirmBg" onclick="closeOnBg(event,'confirmBg')">
   <div class="modal"><button class="xbtn" aria-label="닫기" onclick="closeModal('confirmBg')">✕</button>
     <h3 id="confirmMsg"></h3>
@@ -2512,6 +2523,7 @@ function placeNewExcerpt(id){
 }
 function openExOpt(){ { const sl=document.getElementById('aiSetSel'); if(sl) sl.value=DATA.settings.aiApp||''; } document.getElementById('exOptBg').classList.add('show'); }
 function openExcerptEditor(excerptId){
+  if(!window._drRestoring && draftHas()){ draftOffer(); return; }
   { const sl=document.getElementById('aiSetSel'); if(sl) sl.value=DATA.settings.aiApp||''; }
   document.getElementById('ocrEnhance').checked=(DATA.settings.ocrEnhance!==false); document.getElementById('autoCrop').checked=(DATA.settings.autoCrop!==false); document.getElementById('ocrJamo').checked=(DATA.settings.ocrJamo!==false); document.getElementById('ocrEngAuto').checked=!!DATA.settings.ocrEngAuto; document.getElementById('quoteRound').checked=(DATA.settings.quoteRound!==false);
   editingExcerptId = excerptId || null; appendCtx=null; document.getElementById('apPanel').classList.remove('show');
@@ -2534,7 +2546,7 @@ function openExcerptEditor(excerptId){
     document.getElementById('exMemo').value='';
   }
   document.getElementById('exDate').max=inputDate(Date.now()); pgInit('exPage');
-  _exSnap=exKey();
+  _exSnap=exKey(); _drPrev=[]; { const t=document.getElementById('exDraftTag'); if(t) t.textContent=''; }
   go('excerptEditor');
 }
 function exKey(){ return ['exPage','exDate','exTitle','exBody','exMemo'].map(i=>document.getElementById(i).value).join('\u0001')+'\u0001'+(document.getElementById('exIndent').checked?'1':'0')+(document.getElementById('exHead').checked?'1':'0')+JSON.stringify([exFmt.marks,exFmt.hd,exFmt.al,exFmt.ix]); }
@@ -2552,6 +2564,7 @@ function ieKey(){ return ['ieTitle','iePage','ieDate','ieBody','ieMemo'].map(i=>
 let _ieSnap='';
 function tryCancelInline(){ if(ieKey()!==_ieSnap) askConfirm(LEAVE_MSG,cancelInlineEdit); else cancelInlineEdit(); }
 function cancelExcerptEdit(){
+  try{ draftClear(); }catch(e){}
   editingExcerptId = null;
   goBack('bookDetail');
 }
@@ -2603,7 +2616,8 @@ async function saveExcerpt(mode){
   logSave(editingExcerptId?'수정':'저장',id);
   const ok = save();
   savingExcerpt = false;
-  if(!ok) return;
+  if(!ok){ try{ DATA=loadData(); }catch(e){} try{ draftSave(); }catch(e){} showToast('저장하지 못했어요. 작성 중인 내용은 임시저장본으로 남아 있어요. 저장 공간을 확인해 주세요.'); return; }
+  try{ draftClear(); }catch(e){}
   const toDel = prevIds.filter(x=>!keptIds.includes(x)).concat(removedPhotoIds.filter(x=>!prevIds.includes(x)&&!keptIds.includes(x)));
   if(toDel.length) phDel(toDel);
   { const ee=DATA.excerpts.find(x=>x.id===id); const cur=ee?imIdsOf(ee):[]; const gone=prevImIds.filter(x=>!cur.includes(x)); if(gone.length) phDel(gone); }
@@ -2977,20 +2991,22 @@ function phTx(mode,fn){ return phDb().then(db=>new Promise((res,rej)=>{
 function phPut(id,blob){ return phTx('readwrite',st=>{ st.put(blob,id); }); }
 function phGet(id){ return phTx('readonly',st=>st.get(id)); }
 function phDel(ids){ if(!ids||!ids.length) return Promise.resolve(); return phTx('readwrite',st=>{ ids.forEach(i=>st.delete(i)); }).catch(()=>{}); }
-function compressPhoto(file){
+function compressPhoto(file,maxD,q){
+  maxD=maxD||2000; q=q||0.82;
   return new Promise((resolve,reject)=>{
     const url=URL.createObjectURL(file); const img=new Image();
     img.onload=()=>{
-      const r=Math.min(1,2000/Math.max(img.width,img.height));
+      const r=Math.min(1,maxD/Math.max(img.width,img.height));
       const cv=document.createElement('canvas'); cv.width=Math.round(img.width*r); cv.height=Math.round(img.height*r);
       cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url);
-      cv.toBlob(b=>b?resolve(b):reject(new Error('사진 압축 실패')),'image/jpeg',0.82);
+      cv.toBlob(b=>b?resolve(b):reject(new Error('사진 압축 실패')),'image/jpeg',q);
     };
     img.onerror=()=>{ URL.revokeObjectURL(url); reject(new Error('사진을 읽지 못했습니다')); };
     img.src=url;
   });
 }
 async function loadSavedPhotos(e){
+  if(window._drRestoring) return;
   const mine=e.id;
   for(const id of (e.photoIds||[])){
     try{ const b=await phGet(id); if(b && editingExcerptId===mine){ const hb=!!(e.body&&e.body.trim()); photos.push({id:id,blob:b,url:URL.createObjectURL(b),done:hb,ocr:!hb}); } }catch(x){}
@@ -3102,12 +3118,79 @@ async function openPhotoViewer(exId){
 }
 function pendOcr(){ const e=curEx(); if(!e) return; currentBookId=e.bookId; openExcerptEditor(e.id); }
 
+/* ---------- 작성 중 임시저장 (1단계 데이터 안전) ---------- */
+const DR_KEY='mrae_draft';
+let _drBusy=false, _drTimer=null, _drPrev=[];
+function draftHas(){ try{ return !!localStorage.getItem(DR_KEY); }catch(e){ return false; } }
+function draftMeta(){ try{ return JSON.parse(localStorage.getItem(DR_KEY)||'null'); }catch(e){ return null; } }
+function edActive(){ const a=document.querySelector('.screen.active'); return !!(a&&a.id==='excerptEditor'); }
+function draftSoon(){ clearTimeout(_drTimer); _drTimer=setTimeout(()=>{ draftSave(); },700); }
+async function draftSave(){
+  if(_drBusy||!edActive()||window._drRestoring) return;
+  if(!exDirty()){ return; }
+  _drBusy=true;
+  try{
+    const ph=[];
+    for(const p of photos){
+      if(p.id){ ph.push({id:p.id,ocr:!!p.ocr,done:!!p.done}); continue; }
+      if(!p.dk){ const dk='dr'+uid(); await phPut(dk,p.file||p.blob); p.dk=dk; }
+      ph.push({dk:p.dk,ocr:!!p.ocr,done:!!p.done});
+    }
+    const v=id=>document.getElementById(id).value;
+    const meta={v:1,ts:Date.now(),bookId:currentBookId,editId:editingExcerptId,page:v('exPage'),date:v('exDate'),title:v('exTitle'),body:v('exBody'),memo:v('exMemo'),
+      indent:document.getElementById('exIndent').checked,head:document.getElementById('exHead').checked,keep:document.getElementById('keepPhotos').checked,
+      fmt:exFmt,ocrRaw:currentOcrRaw,removed:removedPhotoIds.slice(),ph};
+    localStorage.setItem(DR_KEY,JSON.stringify(meta));
+    const now=ph.filter(x=>x.dk).map(x=>x.dk); const gone=_drPrev.filter(k=>!now.includes(k)); if(gone.length) phDel(gone); _drPrev=now;
+    const t=document.getElementById('exDraftTag'); if(t){ const d=new Date(); t.textContent='자동 임시저장 · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' (아직 발췌문으로 저장되지 않았어요)'; }
+  }catch(e){ const t=document.getElementById('exDraftTag'); if(t) t.textContent='임시저장을 하지 못했어요. 저장 공간을 확인해 주세요.'; }
+  _drBusy=false;
+}
+function draftClear(){ const m=draftMeta(); try{ localStorage.removeItem(DR_KEY); }catch(e){} const ks=((m&&m.ph)||[]).filter(x=>x.dk).map(x=>x.dk).concat(_drPrev); _drPrev=[]; if(ks.length) phDel(ks); const t=document.getElementById('exDraftTag'); if(t) t.textContent=''; }
+function draftOffer(){
+  const m=draftMeta(); if(!m) return;
+  const bk=DATA.books.find(b=>b.id===m.bookId&&!b.deleted);
+  if(!bk){ draftClear(); return; }
+  const d=new Date(m.ts||Date.now()); const n=(m.ph||[]).length;
+  document.getElementById('drSub').textContent='📕 '+bk.title+(n?' · 사진 '+n+'장':'')+' · '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  document.getElementById('draftBg').classList.add('show');
+}
+function draftDiscard(){ askConfirm('작성 중이던 발췌문을 버릴까요? 사진과 글이 모두 지워져요.',()=>{ closeModal('draftBg'); draftClear(); showToast('작성 중이던 내용을 지웠어요.'); }); }
+async function draftResume(){
+  const m=draftMeta(); closeModal('draftBg'); if(!m) return;
+  window._drRestoring=true;
+  try{
+    currentBookId=m.bookId;
+    const ed=(m.editId&&DATA.excerpts.find(x=>x.id===m.editId&&!x.deleted))?m.editId:null;
+    openExcerptEditor(ed);
+    const set=(id,val)=>{ const el=document.getElementById(id); if(el&&val!=null) el.value=val; };
+    set('exPage',m.page); set('exDate',m.date); set('exTitle',m.title); set('exBody',m.body); set('exMemo',m.memo);
+    document.getElementById('exIndent').checked=!!m.indent; document.getElementById('exHead').checked=!!m.head; document.getElementById('keepPhotos').checked=m.keep!==false;
+    exFmt=m.fmt||exFmt; currentOcrRaw=m.ocrRaw||''; removedPhotoIds=(m.removed||[]).slice();
+    photos=[]; let miss=0;
+    for(const x of (m.ph||[])){
+      try{ const b=await phGet(x.id||x.dk); if(!b){ miss++; continue; }
+        if(x.id) photos.push({id:x.id,blob:b,url:URL.createObjectURL(b),done:x.done,ocr:x.ocr});
+        else photos.push({dk:x.dk,file:new File([b],'photo.jpg',{type:b.type||'image/jpeg'}),url:URL.createObjectURL(b),done:x.done,ocr:x.ocr});
+      }catch(e){ miss++; }
+    }
+    _drPrev=(m.ph||[]).filter(x=>x.dk).map(x=>x.dk);
+    renderPhotos();
+    showToast(miss?('이어서 작성해요. 사진 '+miss+'장은 불러오지 못했어요.'):'작성 중이던 발췌문을 불러왔어요.');
+  }catch(e){ showToast('불러오지 못했어요. 임시저장본은 그대로 남아 있어요.'); }
+  window._drRestoring=false;
+}
+function shrinkPhoto(p){ const f=p.file; if(!f||f.size<1500000) return; compressPhoto(f,2400,0.9).then(b=>{ if(photos.indexOf(p)<0) return; const old=p.url; p.file=new File([b],'photo.jpg',{type:'image/jpeg'}); p.url=URL.createObjectURL(b); try{ URL.revokeObjectURL(old); }catch(e){} if(p.dk){ phPut(p.dk,p.file).catch(()=>{}); } renderPhotos(); }).catch(()=>{}); }
+setInterval(()=>{ try{ if(edActive()) draftSave(); }catch(e){} },3000);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ try{ draftSave(); }catch(e){} } });
+window.addEventListener('pagehide',()=>{ try{ draftSave(); }catch(e){} });
+
 /* ---------- 사진 + 글자 인식(OCR) ---------- */
 let photos = [];
 let currentOcrRaw = '';
 function addPhotos(input){
   const files=Array.from(input.files||[]); input.value='';
-  const push=f=>photos.push({file:f,url:URL.createObjectURL(f),ocr:true});
+  const push=f=>{ const p={file:f,url:URL.createObjectURL(f),ocr:true}; photos.push(p); shrinkPhoto(p); };
   if(DATA.settings.autoCrop===false){ files.forEach(push); renderPhotos(); return; }
   let i=0, all=false;
   const next=()=>{
@@ -3126,6 +3209,7 @@ const CKSVG='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.
 const CKSVG2=CKSVG.replace('#fff','currentColor');
 function renderPhotos(){
   try{ if(window.top!==window.self) document.getElementById('embedNotice').style.display='block'; }catch(e){ document.getElementById('embedNotice').style.display='block'; }
+  try{ draftSoon(); }catch(e){}
   const wrap = document.getElementById('thumbs'); wrap.innerHTML='';
   photos.forEach((p,i)=>{
     const d = document.createElement('div'); d.className='thumb'+(p.id?' saved':'');
@@ -5045,7 +5129,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.19-30';
+const APP_VERSION='2026.11.27-31';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
@@ -5069,6 +5153,7 @@ function showUpdateBanners(){
 }
 function verRowClick(){ if(updateAvail) openNews(); else checkUpdate(true); }
 function safeToReload(){
+  if(draftHas()) return false;
   if(document.querySelector('.modal-bg.show')) return false;
   const ac=document.querySelector('.screen.active'); if(!ac) return false;
   if(ac.id==='excerptEditor'||ac.id==='memoWrite') return false;
@@ -5127,6 +5212,7 @@ buildNavRows();
     navStack = ['intro'];
     show('intro');
   }
+  setTimeout(()=>{ try{ if(draftHas()) draftOffer(); }catch(e){} },500);
 })();
 </script>
 </body>
