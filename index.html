@@ -132,6 +132,7 @@ body{word-break:keep-all;overflow-wrap:break-word;}
 .modal h3,.modal .hint,#confirmMsg,#toast,.tip,.tipbox,.ocrstatus,.drtag,.empty,.actsub,#actSub,.edpop .lab,.guidebody p,.noticebody p,.cardsub,.optgroup,.ocropt{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;}
 .modal h3,#confirmMsg,#toast,.tip,#actTitle,#actSub,.empty{text-wrap:balance;}
 #confirmMsg,#toast,#drSub{white-space:pre-line;}
+body .hint,body .modal .hint{text-align:justify;word-break:break-all;overflow-wrap:anywhere;text-wrap:wrap;}
 .phfold{display:none;width:100%;text-align:left;border:1px solid var(--beige);background:var(--surface);color:var(--brown);border-radius:10px;padding:10px 12px;font-size:14px;margin:4px 0 8px;}
 #excerptEditor.edmode .phfold{display:block;}
 #excerptEditor.edmode:not(.phopen) :is(.photobtns,#apPanel,#thumbs,#addPick,.ocrrow,#engBtn,#ocrCancelBtn,#ocrStatus,#aiNext,#ocrClearBtn,#aiPasteBtn,#embedNotice){display:none !important;}
@@ -686,6 +687,8 @@ html:not([data-mode=eink]) :is(#rTop,#rBot) :is(span,div,b,.ico,svg){color:#F3EE
 #memoWrite .mwta{min-height:160px;}
 #mwTitle{font-size:16.5px;}
 .mwhead{font-size:20px;font-weight:800;color:var(--text);line-height:1.45;background:none;border-bottom:1.5px solid var(--beige);padding:2px 2px 10px;margin:0 0 14px;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;}
+.mwhead.split .mhq{display:block;text-align:justify;word-break:break-all;overflow-wrap:anywhere;}
+.mwhead.split .mhl{display:block;text-align:right;}
 html:has(#memoWrite.active){overflow:hidden;}
 .mwta:empty:before{content:attr(data-ph);color:#858279;font-size:14px;}
 .mwq{font-family:var(--rfont);font-size:calc(var(--rsize) + 2px);line-height:1.6;font-weight:600;background:var(--beige);color:var(--text);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
@@ -1519,6 +1522,11 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.27 (40)</h4>
+      <p>· 키보드가 내려가면 글쓰기 도구 줄도 함께 사라져요.<br>
+      · 수정·메모 화면에 들어가면 항상 ‘입력 켬’으로 시작해요. 본문 수정에서 키보드가 안 뜨던 문제를 고쳤어요.<br>
+      · 메모 제목이 길면 고른 글은 두 줄까지 보이고, ‘에 대한 메모’는 그 아래 오른쪽 끝에 와요.<br>
+      · 화면 아래 작은 안내 글을 양쪽 맞춤으로 바꿨어요.</p>
       <h4>2026.11.27 (39)</h4>
       <p>· 아래 글쓰기 도구 줄은 키보드가 올라올 때만 함께 떠요. ‘입력 끔’일 때는 본문을 톡 치거나 글을 고르면 떠요.<br>
       · 저장·안내 문구와 확인 창이 도구 줄에 가려지지 않아요.<br>
@@ -2200,7 +2208,7 @@ function introLayout(){ try{ const I=document.getElementById('intro'); if(!I||!I
  }catch(e){} }
 window.addEventListener('resize',introLayout); try{ document.fonts&&document.fonts.ready.then(introLayout); }catch(e){} setTimeout(introLayout,60);
 function show(screenId){
-  if(screenId==='memoWrite') ED.ctx=ED_MW; else if(screenId==='excerptEditor') ED.ctx=ED_EX; ED.engaged=false; try{ document.getElementById('edPn').classList.remove('show'); }catch(e){}
+  if(screenId==='memoWrite') ED.ctx=ED_MW; else if(screenId==='excerptEditor') ED.ctx=ED_EX; ED.engaged=false; try{ document.getElementById('edPn').classList.remove('show'); if(screenId==='memoWrite'||screenId==='excerptEditor') edTypingReset(); }catch(e){}
   if(screenId==='intro') setTimeout(introLayout,40);
   setTimeout(()=>{ try{ edPlace(); }catch(e){} },60);
   try{ imBarHide(); }catch(x){}
@@ -3358,9 +3366,13 @@ function edBind(h){ if(!h||h.dataset.edb) return; h.dataset.edb='1';
 function edKbdToggle(){ ED.typing=!ED.typing; const h=edHost(); h.setAttribute('inputmode',ED.typing?'text':'none'); const k=document.getElementById('edKbd'); k.classList.toggle('on',ED.typing); k.setAttribute('aria-label',ED.typing?'입력 중 (누르면 키보드 끔)':'입력 끔 (누르면 키보드 켬)'); showToast(ED.typing?'입력을 켰어요.':'입력을 껐어요. 키보드 없이 글을 고르고 서식만 바꿀 수 있어요.'); const o=ED.sel; h.blur(); setTimeout(()=>{ h.focus({preventScroll:true}); if(o) edSetSel(o); },40); }
 function edPanel(open){ const pn=document.getElementById('edPn'), h=edHost(); const o=edGetSel()||ED.sel; pn.classList.toggle('show',open); edPopClose(); edPlace(); edState();
   if(ED.typing){ h.setAttribute('inputmode',open?'none':'text'); h.blur(); setTimeout(()=>{ h.focus({preventScroll:true}); if(o) edSetSel(o); },40); } }
+let _edBH=0,_edBW=0;
+function edBaseH(){ const w=innerWidth, H=Math.max(innerHeight,(window.visualViewport||{}).height||0); if(w!==_edBW){ _edBW=w; _edBH=H; } else if(H>_edBH) _edBH=H; return _edBH; }
+window.addEventListener('resize',()=>{ try{ edBaseH(); }catch(e){} }); try{ edBaseH(); }catch(e){}
+function edTypingReset(){ ED.typing=true; ['exEd','mwText'].forEach(id=>{ const h=document.getElementById(id); if(h) h.setAttribute('inputmode','text'); }); const k=document.getElementById('edKbd'); if(k){ k.classList.add('on'); k.setAttribute('aria-label','입력 중 (누르면 키보드 끔)'); } }
 function edPlace(){ const tb=document.getElementById('edTb'), pn=document.getElementById('edPn'); if(!tb) return; const R=document.documentElement.style;
   const vv=window.visualViewport; const kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0; const h=edHost();
-  const kbUp=kb>120||!!window._kbFake; const pnOpen=pn.classList.contains('show');
+  const vh=vv?vv.height:innerHeight; const kbUp=(edBaseH()-vh)>120||!!window._kbFake; const pnOpen=pn.classList.contains('show');
   const touched=ED.typing?(kbUp&&h&&document.activeElement===h):!!ED.engaged;
   const on=edScrActive()&&!document.querySelector('.modal-bg.show')&&(pnOpen||touched); pn.classList.toggle('mw',ED.ctx===ED_MW); tb.classList.toggle('show',on);
   if(!on){ pn.classList.remove('show'); edPopClose(); R.setProperty('--edpn','0px'); R.setProperty('--tbh','0px'); return; }
@@ -4521,9 +4533,10 @@ function showMemoModal(q,text){
   const hd=document.getElementById('mwHead'), qt=document.getElementById('mwQuote');
   qt.style.display='none'; hd.style.display=''; hd.classList.remove('open');
   const inner=whole?(((e&&e.title)||'').trim()||firstWords((e&&e.body)||'')||'제목 없음'):q.replace(/\s+/g,' ').trim();
-  const L=whole?['「','」에 대한 메모']:['“','”에 대한 메모']; hd._full=L[0]+inner+L[1];
-  hd._fit=()=>{ hd.textContent=hd._full; if(hd.classList.contains('open')) return; const lh=parseFloat(getComputedStyle(hd).lineHeight)||29; if(hd.scrollHeight<=lh*2.3+14) return; let lo=1, hi=inner.length;
-    while(lo<hi){ const m=(lo+hi+1)>>1; hd.textContent=L[0]+inner.slice(0,m).trim()+'…'+L[1]; if(hd.scrollHeight<=lh*2.3+14) lo=m; else hi=m-1; } hd.textContent=L[0]+inner.slice(0,lo).trim()+'…'+L[1]; };
+  const L=whole?['「','」']:['“','”'];
+  hd._fit=()=>{ hd.classList.remove('split'); hd.innerHTML='<span class="mhq"></span><span class="mhl">에 대한 메모</span>'; const q=hd.firstChild; q.textContent=L[0]+inner+L[1];
+    const lh=parseFloat(getComputedStyle(hd).lineHeight)||29; if(hd.offsetHeight-12<=lh*1.3) return; hd.classList.add('split'); if(hd.classList.contains('open')) return;
+    if(q.offsetHeight<=lh*2.3) return; let lo=1, hi=inner.length; while(lo<hi){ const m=(lo+hi+1)>>1; q.textContent=L[0]+inner.slice(0,m).trim()+'…'+L[1]; if(q.offsetHeight<=lh*2.3) lo=m; else hi=m-1; } q.textContent=L[0]+inner.slice(0,lo).trim()+'…'+L[1]; };
   hd.onclick=()=>{ hd.classList.toggle('open'); hd._fit(); }; setTimeout(()=>{ try{ hd._fit(); }catch(x){} },30);
   const marks=whole?((e&&e.memoMarks)||[]):(memoEditing.id?(((e.marks||[]).find(x=>x.id===memoEditing.id)||{}).hm||[]):[]);
   const ed=document.getElementById('mwText'); const mf=whole?((e&&e.memoFmt)||{}):(memoEditing.id?(((e.marks||[]).find(x=>x.id===memoEditing.id)||{}).hf||{}):{});
@@ -5493,7 +5506,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.27-39';
+const APP_VERSION='2026.11.27-40';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
