@@ -108,6 +108,7 @@ html[data-mode=dark] .notice{background:#3A3936;border-color:#4A4945;color:#E8E6
 .edtb svg,.edpn svg{width:22px;height:22px;}
 .edpn{position:fixed;left:0;right:0;bottom:0;z-index:56;display:none;background:var(--ivory);border-top:1px solid var(--beige);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));}
 .edpn.show{display:block;}
+.blk.qt.qtp,.blk.al.alp{margin-top:0 !important;} .blk.qt.qtn,.blk.al.aln{margin-bottom:0 !important;}
 .tipbar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:85;display:none;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--btn);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:9px 10px 9px 14px;max-width:460px;margin:0 auto;}
 .tipbar.show{display:flex;}
 .tipbar span{flex:1;font-size:14px;line-height:1.5;color:var(--text);text-align:justify;word-break:break-all;}
@@ -451,7 +452,7 @@ html[data-mode=dark] .topbar h1#libTitle.plain{color:#B8B3A6;}
 .readpaper .memobox{background:var(--rmemo);color:var(--rtext);}
 .hl{color:#1F1E1D;border-radius:3px;}
 .mb{font-weight:800;}
-.mu{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+.mu{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#A8A29A;text-underline-offset:4px;}
 .mm{border-bottom:1.5px dotted var(--terracotta);}
 .mf{background:#FFD54A !important;color:#1F1E1D;border-radius:3px;}
 .memoico{display:inline-block;position:relative;width:20px;height:20px;border-radius:50%;vertical-align:text-bottom;margin:0 3px;cursor:pointer;background:var(--btn) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'><path d='M6 8h12M6 12h12M6 16h7'/></svg>") center/12px no-repeat;}
@@ -1546,6 +1547,11 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.27 (46)</h4>
+      <p>· 이제 Enter 한 번이 새 문단이에요. 들여쓰기·정렬·소제목이 그 줄부터 적용돼요. 빈 줄은 문단 사이 간격일 뿐이에요.<br>
+      · ⋯ › 넣기의 ‘줄바꿈·간격’에 ‘문단 사이 1줄 띄우기’와 ‘문단 사이 빈 줄 없애기’가 생겼어요. 고른 부분(없으면 본문 전체)의 문단 사이 빈 줄을 1줄로 맞추거나 없애요. 문단은 그대로예요.<br>
+      · 줄바꿈 정리는 남는 줄바꿈을 문단 나눔으로 두고, 빈 줄을 더 넣지 않아요. 줄마다 끊긴 원문이 들어오면 줄바꿈 정리 안내가 한 번 떠요.<br>
+      · 밑줄 색을 연한 회색·연한 빨강·연한 파랑·연한 보라로 바꾸고 더 얇게 했어요. 편집 화면에서도 밑줄을 그으면 색·굵기 창이 떠서 고르는 대로 바로 보여요.</p>
       <h4>2026.11.27 (45)</h4>
       <p>· 드래그 메뉴의 진하게·밑줄·하이라이트 단추가 고른 글에 이미 들어간 서식이면 눌린 모양으로 보여요. 다시 누르면 그것만 풀려요.<br>
       · 하이라이트 색 맨 앞에 ‘없음’(사선 동그라미)이 생겼어요. 하이라이트만 지워요. 겹치던 ‘서식 삭제’는 뺐어요(지우개는 모두 지우기).<br>
@@ -3315,7 +3321,7 @@ function pendOcr(){ const e=curEx(); if(!e) return; currentBookId=e.bookId; open
 const ED_TB=[['undo','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>','실행 취소'],['hl','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/><path d="M3 22h7" stroke="#E8C547" stroke-width="3"/></svg>','하이라이트'],['b','<b class="tg">B</b>','진하게'],['u','<u class="tg">U</u>','밑줄'],['more','<span class="tg" style="font-size:22px;letter-spacing:-.05em">⋯</span>','더 보기']];
 const ED_PANEL=[['글자',[['font','<span class="tg">가</span>','글꼴'],['size','<span class="tg" style="font-size:15px">가<b style="font-size:20px">가</b></span>','글자 크기'],['color','<span class="tg" style="text-decoration:underline;text-decoration-color:#B03A2E;text-decoration-thickness:3px">A</span>','글자색'],['clear','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>','서식 제거']]],
  ['문단',[['level','<span class="tg" style="font-weight:800">H</span>','단계'],['align','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 11h10M4 16h16M7 21h10"/></svg>','정렬'],['para','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5h11M4 10h16M4 15h16M4 20h16"/></svg>','문단 모양'],['gap','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10M4 4v16M2 6l2-2 2 2M2 18l2 2 2-2"/></svg>','간격'],['wrap','<span class="tg" style="font-size:14px">한글|</span>','잘림 허용']]],
- ['넣기',[['img','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5L6 20"/></svg>','그림'],['ul','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>','목록'],['quote','<span class="tg" style="font-size:24px">“</span>','인용'],['reflow','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4"/><path d="m15 16-2 2 2 2"/><path d="M4 18h5"/></svg>','줄바꿈 정리']]],
+ ['넣기',[['img','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5L6 20"/></svg>','그림'],['ul','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>','목록'],['quote','<span class="tg" style="font-size:24px">“</span>','인용'],['reflow','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4"/><path d="m15 16-2 2 2 2"/><path d="M4 18h5"/></svg>','줄바꿈·간격']]],
  ['편집',[['cut','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>','잘라내기'],['copy','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>','복사'],['paste','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/></svg>','붙여넣기'],['selall','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>','모두 선택'],['redo','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>','다시 실행']]]];
 const ED_COLORS=[['','기본','var(--rtext)'],['#B03A2E','빨강','#B03A2E'],['#2A5D9F','파랑','#2A5D9F'],['#2E7D4F','초록','#2E7D4F'],['#7A7F87','회색','#7A7F87']];
 const ED_SIZES=[[0.85,'작게'],[0,'보통'],[1.15,'크게'],[1.3,'더 크게']];
@@ -3335,7 +3341,8 @@ function edGetSel(){ const h=edHost(), s=getSelection(); if(!h||!s.rangeCount) r
 function edSetSel(o){ const h=edHost(); if(!h||!o) return; const loc=pos=>{ let acc=0, hit=null; const walk=n=>{ for(const c of n.childNodes){ if(hit) return; if(c.nodeType===3){ if(acc+c.data.length>=pos){ hit=[c,pos-acc]; return; } acc+=c.data.length; } else if(c.nodeType===1){ if(c.getAttribute('contenteditable')==='false') continue; if(c.tagName==='BR'){ if(acc+1>pos){ hit=[c.parentNode,[...c.parentNode.childNodes].indexOf(c)]; return; } acc+=1; continue; } walk(c); } } }; walk(h); return hit||[h,h.childNodes.length]; };
   try{ const a=loc(o.s), b=loc(o.e); const r=document.createRange(); r.setStart(a[0],a[1]); r.setEnd(b[0],b[1]); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){} }
 function edRender(keep){ const h=edHost(); if(!h) return; const sel=keep?(edGetSel()||ED.sel):null; paintBody(edE(),h); h.querySelectorAll('.indsp,.pkst,.memoico,.segpg,.imgblk,figure').forEach(n=>n.setAttribute('contenteditable','false')); if(/\n$/.test(edF().base)){ const br=document.createElement('br'); br.setAttribute('contenteditable','false'); br.dataset.tail='1'; h.appendChild(br); } if(sel&&document.activeElement===h) edSetSel(sel); edState(); }
-function edFromText(v){ const F=edF(); if(v!==F.base){ FMTK.forEach(k=>{ F[k]=remapMarks(F[k]||[],F.base,v); }); F.base=v; } if(!window._edComp) edRender(document.activeElement===edHost()); }
+function edManyLines(v){ const L=String(v||'').split('\n').filter(x=>x.trim()); return L.length>=4&&(String(v).match(/[^\n]\n(?!\n)/g)||[]).length>=3; }
+function edFromText(v){ try{ if(edManyLines(v)) setTimeout(()=>tipOnce('rf'),300); }catch(x){} const F=edF(); if(v!==F.base){ FMTK.forEach(k=>{ F[k]=remapMarks(F[k]||[],F.base,v); }); F.base=v; } if(!window._edComp) edRender(document.activeElement===edHost()); }
 (function(){ const ta=document.getElementById('exBody'); if(!ta) return; const d=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
   Object.defineProperty(ta,'value',{configurable:true,get(){ return d.get.call(this); },set(v){ d.set.call(this,v); try{ if(ED.ctx===ED_EX) edFromText(String(v)); }catch(e){} }}); })();
 function edSnap(force){ const now=Date.now(); if(!force&&now-ED.lastPush<1200){ ED.lastPush=now; return; } ED.lastPush=now; ED.undo.push(JSON.stringify(edF())); if(ED.undo.length>80) ED.undo.shift(); ED.redo=[]; }
@@ -3362,18 +3369,22 @@ function mdModel(t){ const L=t.replace(/\r/g,'').split('\n'); const P=[]; let cu
     out+=x.slice(last); text+=out; const e0=text.length;
     if(p.k==='hd') F.hd.push({id:uid(),t:p.v,s:s0,e:e0}); else if(p.k==='ls') F.ls.push({id:uid(),t:p.v,s:s0,e:e0}); else if(p.k==='qt') F.qt.push({id:uid(),v:1,s:s0,e:e0}); });
   return {text,F}; }
-function edPasteText(t){ if(!mdLike(t)) return edInsertText(t); const md=mdModel(t); const F0=edF(); const o=edGetSel()||ED.sel||{s:F0.base.length,e:F0.base.length};
+function edPasteText(t){ try{ if(edManyLines(t)&&!mdLike(t)) setTimeout(()=>tipOnce('rf'),300); }catch(x){} if(!mdLike(t)) return edInsertText(t); const md=mdModel(t); const F0=edF(); const o=edGetSel()||ED.sel||{s:F0.base.length,e:F0.base.length};
   let pre='', post=''; const bef=F0.base.slice(0,o.s), aft=F0.base.slice(o.e); if(bef&&!/\n\n$/.test(bef)) pre=/\n$/.test(bef)?'\n':'\n\n'; if(aft&&!/^\n\n/.test(aft)) post=/^\n/.test(aft)?'\n':'\n\n';
   edInsertText(pre+md.text+post); const F=edF(); const off=o.s+pre.length; ['marks','hd','ls','qt'].forEach(k=>{ F[k]=(F[k]||[]).concat(md.F[k].map(x=>Object.assign({},x,{s:x.s+off,e:x.e+off}))); }); edRender(true); showToast('붙여 넣은 글의 제목·진하게·목록·인용을 살렸어요.'); }
 function edApplyEdit(F,newT){ FMTK.forEach(k=>{ F[k]=remapMarks(F[k]||[],F.base,newT); }); F.base=newT; }
-function edReflow(){ const F=edF(); edSnap(true); ED.lastPush=0; let n=0; const ps=bodyParas(F.base).slice().reverse();
-  ps.forEach(p=>{ const seg=F.base.slice(p.s,p.e); const lines=seg.split('\n'); if(lines.length<2) return; const mx=Math.max.apply(null,lines.map(x=>x.trim().length));
-    let idx=[]; let acc=p.s; for(let i=0;i<lines.length-1;i++){ acc+=lines[i].length; idx.push({i:acc,line:lines[i]}); acc+=1; }
-    idx.reverse().forEach(({i,line})=>{ const t=F.base; const L=line.trim(); const end=/[.?!。”"')\]』」]$/.test(L), short=L.length<mx*0.6;
-      if(end&&short){ edApplyEdit(F,t.slice(0,i+1)+'\n'+t.slice(i+1)); n++; }
-      else if(/\s$/.test(t.slice(0,i))||/^\s/.test(t.slice(i+1))){ edApplyEdit(F,t.slice(0,i)+t.slice(i+1)); n++; }
-      else { F.base=t.slice(0,i)+' '+t.slice(i+1); n++; } }); });
-  edTa(F.base); edRender(true); try{ draftSoon(); }catch(e){} showToast(n?('줄바꿈 '+n+'곳을 정리했어요. 서식은 그대로이고, 되돌리려면 실행 취소를 눌러요.'):'정리할 줄바꿈이 없어요.'); }
+function edReflow(){ const F=edF(); edSnap(true); ED.lastPush=0; let n=0; const T0=F.base;
+  const pos=[]; for(let i=0;i<T0.length;i++){ if(T0[i]==='\n'&&T0[i-1]!=='\n'&&T0[i+1]!=='\n'&&i>0&&i<T0.length-1) pos.push(i); }
+  const lineAt=(t,i)=>{ const a=t.lastIndexOf('\n',i-1)+1; return t.slice(a,i); };
+  const chunkMax=(t,i)=>{ let a=t.lastIndexOf('\n\n',i); a=a<0?0:a+2; let b=t.indexOf('\n\n',i); if(b<0) b=t.length; return Math.max.apply(null,t.slice(a,b).split('\n').map(x=>x.trim().length)); };
+  pos.reverse().forEach(i=>{ const t=F.base; const L=lineAt(t,i).trim(); const mx=chunkMax(t,i); const end=/[.?!。”"')\]』」]$/.test(L), short=L.length<mx*0.6;
+    if(end&&short) return; if(/\s$/.test(t.slice(0,i))||/^\s/.test(t.slice(i+1))){ edApplyEdit(F,t.slice(0,i)+t.slice(i+1)); n++; } else { F.base=t.slice(0,i)+' '+t.slice(i+1); n++; } });
+  edTa(F.base); edRender(true); try{ draftSoon(); }catch(e){} showToast(n?('줄바꿈 '+n+'곳을 이었어요. 남은 줄바꿈은 문단 나눔이에요. 되돌리려면 실행 취소를 눌러요.'):'정리할 줄바꿈이 없어요.'); }
+function edGapSet(one){ const F=edF(); const o=edGetSel()||ED.sel; const ranged=o&&o.e>o.s; const a=ranged?o.s:0, b=ranged?o.e:F.base.length; const re=/\n[ \t　\n]*/g; let m; const hits=[];
+  while((m=re.exec(F.base))){ const ms=m.index, me=ms+m[0].length; if(ms<=0||me>=F.base.length) continue; if(me<=a||ms>=b) continue; hits.push([ms,me]); }
+  const want=one?'\n\n':'\n'; const todo=hits.filter(([ms,me])=>F.base.slice(ms,me)!==want); if(!todo.length){ showToast(one?'문단 사이가 이미 모두 1줄이에요.':'문단 사이에 빈 줄이 없어요.'); return; }
+  edSnap(true); ED.lastPush=0; todo.reverse().forEach(([ms,me])=>{ const t=F.base; edApplyEdit(F,t.slice(0,ms)+want+t.slice(me)); });
+  edTa(F.base); edRender(false); try{ draftSoon(); }catch(e){} showToast((ranged?'고른 부분의 ':'본문 전체의 ')+'문단 사이를 '+(one?'1줄 띄웠어요.':'붙였어요.')+' 되돌리려면 실행 취소를 눌러요.'); }
 function edImgStart(pos){ _imCtx={ed:true,pos:pos,at:pos,last:null}; const wrap=document.getElementById('imOrgWrap'), org=document.getElementById('imOrg'); org.innerHTML=''; wrap.style.display='none';
   const blobs=(ED.ctx===ED_EX)?photos.map(p=>p.blob||p.file).filter(Boolean):[]; blobs.forEach(b=>{ const im=document.createElement('img'); im.alt='원문 사진'; im.src=URL.createObjectURL(b); im.onclick=()=>imAddBlob(b); org.appendChild(im); }); if(blobs.length) wrap.style.display='';
   document.getElementById('imSrcBg').classList.add('show'); }
@@ -3440,16 +3451,21 @@ function edPlace(){ const tb=document.getElementById('edTb'), pn=document.getEle
   pn.style.bottom=kb+'px'; tb.style.bottom=(kb+ph)+'px'; R.setProperty('--edpn',ph+'px'); R.setProperty('--tbh',(kb+ph+tb.offsetHeight)+'px'); }
 (window.visualViewport||window).addEventListener('resize',()=>{ try{ edPlace(); }catch(e){} });
 setInterval(()=>{ try{ const m=!!document.querySelector('.modal-bg.show'); if(m!==window._edMod){ window._edMod=m; edPlace(); } }catch(e){} },400); (window.visualViewport||window).addEventListener('scroll',()=>{ try{ edPlace(); }catch(e){} });
+function edUlPop(btn){ const html=()=>{ const d=ulDef(); return '<div class="lab">밑줄 색 · 굵기</div><div class="fcrow">'+Object.keys(UL_C).map(k=>'<button class="fcb'+(d.uc===k?' on':'')+'" data-c="'+k+'"><i style="background:'+UL_C[k][0]+'"></i>'+UL_C[k][1]+'</button>').join('')+'</div><div class="prow"><span>굵기</span>'+Object.keys(UL_W).map(k=>'<button data-w="'+k+'" class="'+(+d.uw===+k?'on':'')+'">'+UL_W[k][1]+'</button>').join('')+'</div>'; };
+  const bind=p=>p.querySelectorAll('[data-c],[data-w]').forEach(x=>x.onclick=()=>{ const d=ulDef(); if(x.dataset.c) d.uc=x.dataset.c; if(x.dataset.w) d.uw=+x.dataset.w; DATA.settings.ulStyle=d; save();
+    const o=ED.sel; const F=edF(); if(o){ (F.marks||[]).forEach(m=>{ if(m.t==='u'&&m.s<o.e&&m.e>o.s){ m.uc=d.uc; m.uw=d.uw; } }); edRender(true); try{ draftSoon(); }catch(e){} } p.innerHTML=html(); bind(p); });
+  edPop(btn,html(),bind); }
 function edPopClose(){ const p=document.getElementById('edPop'); if(p){ p.classList.remove('show'); p.innerHTML=''; } ED.popOwner=null; }
 function edPop(btn,html,bind){ const p=document.getElementById('edPop'); if(p.classList.contains('show')&&ED.popOwner===btn){ edPopClose(); return; } p.innerHTML=html; p.classList.add('show'); p.style.visibility='hidden'; bind(p);
   const r=btn.getBoundingClientRect(), H=p.offsetHeight, W=p.offsetWidth; let top=r.top-H-6; if(top<8) top=Math.min(r.bottom+6,innerHeight-H-8);
   p.style.top=Math.max(8,top)+'px'; p.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left+r.width/2-W/2))+'px'; p.style.visibility=''; ED.popOwner=btn; }
 document.addEventListener('pointerdown',ev=>{ const p=document.getElementById('edPop'); if(p&&p.classList.contains('show')&&!ev.target.closest('#edPop,#edTb,#edPn')) edPopClose(); },true);
 async function edRun(b){ const c=b.dataset.c; const o=edGetSel()||ED.sel; if(o) ED.sel=o;
-  const POPS=['font','size','color','level','align','para','gap','ul']; if(POPS.indexOf(c)<0&&c!=='more') edPopClose();
+  const POPS=['font','size','color','level','align','para','gap','ul','reflow']; if(POPS.indexOf(c)<0&&c!=='more') edPopClose();
   if(c==='more'){ edPanel(!document.getElementById('edPn').classList.contains('show')); return; }
   if(c==='undo') return edUndo(); if(c==='redo') return edRedo();
-  if(c==='b'||c==='u') return edToggleMark(c);
+  if(c==='u'){ const F0=edF(); const was=o&&coveredArr(F0.marks||[],'u',o.s,o.e); edToggleMark('u'); if(o&&o.e>o.s&&!was) edUlPop(b); return; }
+  if(c==='b') return edToggleMark(c);
   if(c==='hl'){ if(!edNeedSel(o,'하이라이트할 글을 끌어 골라 주세요.')) return; if(coveredArr(edF().marks||[],'hl',o.s,o.e)) return edSetMark('hl',null,o); return edSetMark('hl',{c:HL_COLORS[0]},o); }
   if(c==='clear'){ if(!edNeedSel(o)) return; edSnap(true); let a=(edF().marks||[]).slice(); ['b','u','hl','f','c','sz'].forEach(t=>{ a=removeRangeArr(a,t,o.s,o.e); }); edF().marks=a; edRender(true); edSel(o); try{ draftSoon(); }catch(e){} showToast('고른 글의 서식을 지웠어요.'); return; }
   if(c==='font'){ const cur=(edMarkAt('f')||{}).f||''; return edPop(b,'<div class="lab">글꼴</div>'+FONT_LIST().map(k=>'<button class="srow'+(cur===k?' on':'')+'" data-v="'+k+'" style="font-family:'+FONTS[k].f.replace(/"/g,"'")+'">'+(cur===k?'✓ ':'')+FONTS[k].n+'</button>').join('')+'<button class="srow" data-v="">글꼴 원래대로</button>',p=>p.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{ edPopClose(); const oo=ED.sel; if(!edNeedSel(oo)) return; edSetMark('f',x.dataset.v?{f:x.dataset.v}:null,oo); })); }
@@ -3468,7 +3484,8 @@ async function edRun(b){ const c=b.dataset.c; const o=edGetSel()||ED.sel; if(o) 
   if(c==='wrap'){ rsSet('cut',RS().cut===false); showToast(RS().cut!==false?'한글 단어 잘림 허용 켬':'한글 단어 잘림 허용 끔'); edState(); return; }
   if(c==='ul'){ const cur=(edCur('ls')||{}).t||''; return edPop(b,'<div class="lab">목록</div>'+[['ul','• 글머리 기호'],['ol','1. 번호'],['','목록 해제']].map(([v,t])=>'<button class="srow'+(cur===v&&v?' on':'')+'" data-v="'+v+'">'+(cur===v&&v?'✓ ':'')+t+'</button>').join(''),p=>p.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{ edPopClose(); const v=x.dataset.v; edParaSet('ls',()=>v?{t:v}:null); })); }
   if(c==='quote'){ const on=!!edCur('qt'); edParaSet('qt',()=>on?null:{v:1}); showToast(on?'인용을 풀었어요.':'인용으로 바꿨어요.'); return; }
-  if(c==='reflow'){ if(!edF().base.trim()){ showToast('본문이 비어 있어요.'); return; } return edReflow(); }
+  if(c==='reflow'){ if(!edF().base.trim()){ showToast('본문이 비어 있어요.'); return; } const rg=o&&o.e>o.s; return edPop(b,'<div class="lab">줄바꿈 · 문단 간격'+(rg?' · 고른 부분':' · 본문 전체')+'</div><button class="srow" data-v="rf">줄바꿈 정리 <small>(끊긴 줄 잇기)</small></button><button class="srow" data-v="g1">문단 사이 1줄 띄우기</button><button class="srow" data-v="g0">문단 사이 빈 줄 없애기</button>',p=>p.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{ edPopClose(); const v=x.dataset.v; if(v==='rf') edReflow(); else edGapSet(v==='g1'); })); }
+  if(c==='gap1'||c==='gap0'){ if(!edF().base.trim()){ showToast('본문이 비어 있어요.'); return; } return edGapSet(c==='gap1'); }
   if(c==='img'){ const p=edParas(o||{s:edF().base.length,e:edF().base.length})[0]; return edImgStart(p?p.e:edF().base.length); }
   if(c==='selall'){ const h=edHost(); h.focus({preventScroll:true}); const r=document.createRange(); r.selectNodeContents(h); const s=getSelection(); s.removeAllRanges(); s.addRange(r); return; }
   if(c==='cut'||c==='copy'){ if(!edNeedSel(o,c==='cut'?'잘라 낼 글을 골라 주세요.':'복사할 글을 골라 주세요.')) return; edSel(o); if(c==='cut') edSnap(true); document.execCommand(c); showToast(c==='cut'?'잘라 냈어요.':'복사했어요.'); return; }
@@ -4157,7 +4174,7 @@ const HL_COLORS=['#FFF2A8','#DDF2C4','#FAD9E4','#D9EAFB','#FFE2C3'];
 let selR=null, selBusy=false, pendingFind=null, memoEditing=null;
 function curEx(){ return window._pvDraft||DATA.excerpts.find(x=>x.id===currentExcerptId); }
 function bodyParas(body){
-  const out=[]; if(!body) return out; const re=/\n[ \t\u3000]*\n\s*/g; let st=0, m;
+  const out=[]; if(!body) return out; const re=/\n\s*/g; let st=0, m;
   const push=(a,b)=>{ while(a<b&&/\s/.test(body[a])) a++; while(b>a&&/\s/.test(body[b-1])) b--; if(b>a) out.push({s:a,e:b}); };
   while((m=re.exec(body))){ push(st,m.index); st=m.index+m[0].length; } push(st,body.length); return out;
 }
@@ -4170,7 +4187,8 @@ function headRanges(e){
   const body=e.body||'', ps=bodyParas(body), hd=e.hd||[], on=(e.autoHead!==false), out=[];
   ps.forEach((p,i)=>{ const ov=hd.filter(x=>x.s<p.e&&x.e>p.s); let v=null, lv=2;
     if(ov.some(x=>x.t==='H')){ v=true; lv=1; } else if(ov.some(x=>x.t==='n')) v=false; else if(ov.some(x=>x.t==='h')) v=true;
-    if(v===null) v=on&&autoIsHead(body.slice(p.s,p.e),i,ps.length)&&!(e.ls||[]).some(x=>x.s<p.e&&x.e>p.s)&&!(e.qt||[]).some(x=>x.s<p.e&&x.e>p.s);
+    const blankAround=(i===0||/\n[ \t\u3000]*\n/.test(body.slice(ps[i-1].e,p.s)))&&(i<ps.length-1&&/\n[ \t\u3000]*\n/.test(body.slice(p.e,ps[i+1].s)));
+    if(v===null) v=on&&blankAround&&autoIsHead(body.slice(p.s,p.e),i,ps.length)&&!(e.ls||[]).some(x=>x.s<p.e&&x.e>p.s)&&!(e.qt||[]).some(x=>x.s<p.e&&x.e>p.s);
     if(v) out.push({s:p.s,e:p.e,lv:lv}); });
   return out;
 }
@@ -4303,8 +4321,9 @@ function paintBody(e,hostArg){
   let _lsPrev='';
   paras.forEach((p,i)=>{ const h=heads.find(x=>x.s===p.s); const a=(e.al||[]).find(x=>x.s<p.e&&x.e>p.s); const al=a&&('crlj'.indexOf(a.a)>=0)?a.a:'';
     const l=(e.ls||[]).find(x=>x.s<p.e&&x.e>p.s), q=(e.qt||[]).find(x=>x.s<p.e&&x.e>p.s), pl=(e.pl||[]).find(x=>x.s<p.e&&x.e>p.s);
-    const ls=l?(l.t==='ol'?'ol':'ul'):''; const lsStart=ls&&_lsPrev!==ls; _lsPrev=ls; const nx=paras[i+1]; const ln=nx?(e.ls||[]).find(x=>x.s<nx.e&&x.e>nx.s):null; const lsEnd=ls&&!(ln&&((ln.t==='ol'?'ol':'ul')===ls));
-    if(h||al||ls||q||(pl&&pl.v)) blocks.set(p.s,{s:p.s,e:p.e,lv:h?h.lv:0,al:al,ls:ls,lsStart:lsStart,lsEnd:lsEnd,qt:!!q,pl:pl?pl.v:0,first:i===0,last:i===paras.length-1});
+    const ls=l?(l.t==='ol'?'ol':'ul'):''; const lsStart=ls&&_lsPrev!==ls; _lsPrev=ls; const nx=paras[i+1]; const pv=paras[i-1];
+    const qN=nx&&(e.qt||[]).some(x=>x.s<nx.e&&x.e>nx.s), qP=pv&&(e.qt||[]).some(x=>x.s<pv.e&&x.e>pv.s); const aOf=pp=>{ const z=pp&&(e.al||[]).find(x=>x.s<pp.e&&x.e>pp.s); return z&&('crlj'.indexOf(z.a)>=0)?z.a:''; }; const aN=aOf(nx)===al&&!!al, aP=aOf(pv)===al&&!!al; const ln=nx?(e.ls||[]).find(x=>x.s<nx.e&&x.e>nx.s):null; const lsEnd=ls&&!(ln&&((ln.t==='ol'?'ol':'ul')===ls));
+    if(h||al||ls||q||(pl&&pl.v)) blocks.set(p.s,{s:p.s,e:p.e,lv:h?h.lv:0,al:al,ls:ls,lsStart:lsStart,lsEnd:lsEnd,qt:!!q,qtc:[!!q&&qP,!!q&&qN],alc:[aP,aN],pl:pl?pl.v:0,first:i===0,last:i===paras.length-1});
     if(!(h||al||ls)){ const ov=(e.ix||[]).find(x=>x.s<p.e&&x.e>p.s); const on=ov?ov.v!==0:(e.indent!==false); if(on) indAt.add(p.s); } });
   paras.forEach((p,i)=>{ if(!blocks.has(p.s)) return; pts.add(p.s); pts.add(p.e); const g1=[i?paras[i-1].e:0,p.s], g2=[p.e,i<paras.length-1?paras[i+1].s:body.length]; [g1,g2].forEach(g=>{ if(g[1]>g[0]){ gaps.push(g); pts.add(g[0]); pts.add(g[1]); } }); });
   const imE=imEff(e), imAtPos={};
@@ -4320,7 +4339,7 @@ function paintBody(e,hostArg){
     const s=arr[k],t=arr[k+1]; if(s===t) continue;
     if(imAtPos[s]){ imAtPos[s].forEach(m=>host.appendChild(imFig(m))); imAtPos[s]=null; }
     const bk=blocks.get(s);
-    if(bk){ const w=document.createElement('div'); w.className='blk'+(bk.lv===1?' hd hd1':(bk.lv===2?' hd':''))+(bk.al?' al al-'+bk.al:'')+(bk.ls?' ls ls-'+bk.ls+(bk.lsStart?' lsstart':'')+(bk.lsEnd?' lsend':''):'')+(bk.qt?' qt':'')+(bk.first?' first':'')+(bk.last?' last':''); if(bk.pl) w.style.paddingLeft=(bk.pl+(bk.ls?1.3:0))+'em'; host.appendChild(w); cur=w; curBlk=bk; }
+    if(bk){ const w=document.createElement('div'); w.className='blk'+(bk.lv===1?' hd hd1':(bk.lv===2?' hd':''))+(bk.al?' al al-'+bk.al:'')+(bk.ls?' ls ls-'+bk.ls+(bk.lsStart?' lsstart':'')+(bk.lsEnd?' lsend':''):'')+(bk.qt?' qt':'')+(bk.qtc&&bk.qtc[0]?' qtp':'')+(bk.qtc&&bk.qtc[1]?' qtn':'')+(bk.alc&&bk.alc[0]?' alp':'')+(bk.alc&&bk.alc[1]?' aln':'')+(bk.first?' first':'')+(bk.last?' last':''); if(bk.pl) w.style.paddingLeft=(bk.pl+(bk.ls?1.3:0))+'em'; host.appendChild(w); cur=w; curBlk=bk; }
     if(gaps.some(g=>s>=g[0]&&t<=g[1])){ const gx=document.createElement('span'); gx.className='gapx'; gx.textContent=body.slice(s,t); host.appendChild(gx); if(curBlk&&t>=curBlk.e){ cur=host; curBlk=null; } continue; }
     const act=marks.filter(m=>m.s<=s&&m.e>=t);
     if(pmAt[s]){ const sg=document.createElement('span'); sg.className='segpg'; sg.dataset.p=pmAt[s]; sg.setAttribute('aria-hidden','true'); cur.appendChild(sg); }
@@ -4566,12 +4585,12 @@ async function aiqSend(k,text,ask){ const T=AIQ_T[k]; let ok=false; try{ if(navi
   if(!ok){ try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); }catch(x){} }
   const direct=!ask&&T.q; const url=direct?T.q+encodeURIComponent(text):T.u; try{ window.open(url,'_blank','noopener'); }catch(x){ location.href=url; }
   showToast(direct?(T.n+'에 질문을 보냈어요. 답을 메모로 남기려면 복사해서 부분 메모에 붙여 넣어요.'):(ok?('고른 글과 출처를 복사했어요. '+T.n+' 입력창에 붙여 넣'+(ask?'고 질문을 이어 적어 주세요.':'어 주세요.')):'복사하지 못했어요. 글을 다시 골라 주세요.')); }
-const TIPS2={ed:'글을 쓰면 키보드 위에 도구 줄이 떠요. 더 많은 서식은 ⋯에 있어요.',pn:'글꼴·크기·색은 고른 글자에, 단계·정렬·문단 모양은 커서가 있는 문단에 적용돼요.',mw:'AI 답을 붙여 넣으면 제목·목록·진하게가 살아나요.',sel:'말풍선 AI를 누르면 고른 글을 AI에게 물어볼 수 있어요.'};
+const TIPS2={rf:'줄마다 끊긴 원문은 줄이 하나하나 문단이 돼요. ⋯ › 줄바꿈 정리를 먼저 하는 게 좋겠어요.',ed:'글을 쓰면 키보드 위에 도구 줄이 떠요. 더 많은 서식은 ⋯에 있어요.',pn:'글꼴·크기·색은 고른 글자에, 단계·정렬·문단 모양은 커서가 있는 문단에 적용돼요.',mw:'AI 답을 붙여 넣으면 제목·목록·진하게가 살아나요.',sel:'말풍선 AI를 누르면 고른 글을 AI에게 물어볼 수 있어요.'};
 function tipOnce(k){ try{ const S=DATA.settings; S.tipsSeen=S.tipsSeen||{}; if(S.tipsSeen['b_'+k]||!TIPS2[k]) return; const b=document.getElementById('tipBar'); if(b.classList.contains('show')) return; document.getElementById('tipTxt').textContent=TIPS2[k]; b.dataset.k=k; b.classList.add('show'); }catch(e){} }
 function tipClose(){ const b=document.getElementById('tipBar'); const k=b.dataset.k; b.classList.remove('show'); if(k){ DATA.settings.tipsSeen=DATA.settings.tipsSeen||{}; DATA.settings.tipsSeen['b_'+k]=1; save(); } }
-const UL_C={g:['#6B6660','어두운 회색'],r:['#B4574E','차분한 빨강'],b:['#4A6FA5','파랑'],t:['#3B8A83','청록']}; const UL_W={1:['1px','가늘게'],2:['2px','보통'],3:['3.5px','굵게']};
-function ulDef(){ const d=DATA.settings.ulStyle||{}; return {uc:d.uc||'g',uw:d.uw||2}; }
-function ulStyleSpan(sp,m){ if(m.uc&&UL_C[m.uc]) sp.style.textDecorationColor=UL_C[m.uc][0]; if(m.uw&&UL_W[m.uw]) sp.style.textDecorationThickness=UL_W[m.uw][0]; }
+const UL_C={g:['#A8A29A','연한 회색'],r:['#D9958C','연한 빨강'],b:['#94AED6','연한 파랑'],p:['#B39DD1','연한 보라']}; const UL_W={1:['1px','가늘게'],2:['1.5px','보통'],3:['2.5px','굵게']};
+function ulDef(){ const d=DATA.settings.ulStyle||{}; return {uc:(d.uc&&UL_C[d.uc])?d.uc:'g',uw:d.uw||1}; }
+function ulStyleSpan(sp,m){ const uc=m.uc==='t'?'p':m.uc; if(uc&&UL_C[uc]) sp.style.textDecorationColor=UL_C[uc][0]; if(m.uw&&UL_W[m.uw]) sp.style.textDecorationThickness=UL_W[m.uw][0]; }
 function ulRow(){ const r=document.getElementById('selUl'); const d=ulDef();
   r.innerHTML=Object.keys(UL_C).map(k=>'<button type="button" class="ulc'+(d.uc===k?' on':'')+'" data-c="'+k+'" aria-label="밑줄 '+UL_C[k][1]+'" style="background:'+UL_C[k][0]+'"></button>').join('')+'<span class="ulsep"></span>'+Object.keys(UL_W).map(k=>'<button type="button" class="ulw'+(+d.uw===+k?' on':'')+'" data-w="'+k+'" aria-label="밑줄 '+UL_W[k][1]+'"><i style="height:'+UL_W[k][0]+'"></i></button>').join('');
   r.querySelectorAll('button').forEach(b=>b.onclick=()=>ulPick(b.dataset.c,b.dataset.w)); }
@@ -5611,7 +5630,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.27-45';
+const APP_VERSION='2026.11.27-46';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
