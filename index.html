@@ -2547,6 +2547,7 @@ function placeNewExcerpt(id){
 function openExOpt(){ { const sl=document.getElementById('aiSetSel'); if(sl) sl.value=DATA.settings.aiApp||''; } document.getElementById('exOptBg').classList.add('show'); }
 function openExcerptEditor(excerptId){
   if(!window._drRestoring && draftHas()){ draftOffer(); return; }
+  window._drStop=false;
   { const sl=document.getElementById('aiSetSel'); if(sl) sl.value=DATA.settings.aiApp||''; }
   document.getElementById('ocrEnhance').checked=(DATA.settings.ocrEnhance!==false); document.getElementById('autoCrop').checked=(DATA.settings.autoCrop!==false); document.getElementById('ocrJamo').checked=(DATA.settings.ocrJamo!==false); document.getElementById('ocrEngAuto').checked=!!DATA.settings.ocrEngAuto; document.getElementById('quoteRound').checked=(DATA.settings.quoteRound!==false);
   editingExcerptId = excerptId || null; appendCtx=null; document.getElementById('apPanel').classList.remove('show');
@@ -2588,7 +2589,7 @@ function ieKey(){ return ['ieTitle','iePage','ieDate','ieBody','ieMemo'].map(i=>
 let _ieSnap='';
 function tryCancelInline(){ if(ieKey()!==_ieSnap) askConfirm(LEAVE_MSG,cancelInlineEdit); else cancelInlineEdit(); }
 function cancelExcerptEdit(){
-  try{ draftClear(); }catch(e){}
+  try{ window._drStop=true; draftClear(); }catch(e){}
   editingExcerptId = null;
   goBack('bookDetail');
 }
@@ -2640,8 +2641,8 @@ async function saveExcerpt(mode){
   logSave(editingExcerptId?'수정':'저장',id);
   const ok = save();
   savingExcerpt = false;
-  if(!ok){ try{ DATA=loadData(); }catch(e){} try{ draftSave(); }catch(e){} showToast('저장하지 못했어요. 작성 중인 내용은 임시저장본으로 남아 있어요. 저장 공간을 확인해 주세요.'); return; }
-  try{ draftClear(); }catch(e){}
+  if(!ok){ try{ DATA=loadData(); }catch(e){} try{ window._drStop=false; draftSave(); }catch(e){} showToast('저장하지 못했어요. 작성 중인 내용은 임시저장본으로 남아 있어요. 저장 공간을 확인해 주세요.'); return; }
+  try{ window._drStop=true; draftClear(); }catch(e){}
   const toDel = prevIds.filter(x=>!keptIds.includes(x)).concat(removedPhotoIds.filter(x=>!prevIds.includes(x)&&!keptIds.includes(x)));
   if(toDel.length) phDel(toDel);
   { const ee=DATA.excerpts.find(x=>x.id===id); const cur=ee?imIdsOf(ee):[]; const gone=prevImIds.filter(x=>!cur.includes(x)); if(gone.length) phDel(gone); }
@@ -3156,7 +3157,7 @@ function draftMeta(){ try{ return JSON.parse(localStorage.getItem(DR_KEY)||'null
 function edActive(){ const a=document.querySelector('.screen.active'); return !!(a&&a.id==='excerptEditor'); }
 function draftSoon(){ clearTimeout(_drTimer); _drTimer=setTimeout(()=>{ draftSave(); },700); }
 async function draftSave(){
-  if(_drBusy||!edActive()||window._drRestoring) return;
+  if(_drBusy||!edActive()||window._drRestoring||window._drStop) return;
   if(!exDirty()){ return; }
   _drBusy=true;
   try{
@@ -5204,7 +5205,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.27-32';
+const APP_VERSION='2026.11.27-33';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
