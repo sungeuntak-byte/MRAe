@@ -108,10 +108,22 @@ html[data-mode=dark] .notice{background:#3A3936;border-color:#4A4945;color:#E8E6
 .edtb svg,.edpn svg{width:22px;height:22px;}
 .edpn{position:fixed;left:0;right:0;bottom:0;z-index:56;display:none;background:var(--ivory);border-top:1px solid var(--beige);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));}
 .edpn.show{display:block;}
-html:not([data-mode=eink]) #rBot{background:var(--surface) !important;border-top:1px solid var(--beige) !important;color:var(--text) !important;}
-html:not([data-mode=eink]) #rBot :is(button,.navbtn,.btn){background:transparent !important;border-color:var(--beige) !important;color:var(--brown) !important;}
-html:not([data-mode=eink]) #rBot :is(span,div,b,.ico,svg){color:var(--brown) !important;}
-html:not([data-mode=eink]) #rBot button:active{background:var(--beige) !important;}
+#rBackBtn{display:none !important;}
+body:not(.pmon) #rBot .pagenav{display:none !important;}
+.rbot{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)) !important;}
+#rBot .readactions{gap:6px;margin:0;}
+#rBot .ractbtn{min-height:50px;border-radius:8px;border:1px solid var(--beige) !important;}
+.selbar{padding:6px;}
+.selbar .selmain{gap:6px;}
+.selbar .selmain+.selmain{border-top:none !important;margin-top:6px;}
+.selbar .selmain button{min-width:54px !important;min-height:50px;border-radius:8px;border:1px solid rgba(255,255,255,.2);}
+.selbar .selmain button+button{border-left-width:1px;}
+html:not([data-mode=eink]) .selbar .selmain button,html:not([data-mode=eink]) .selbar .selmain button+button{border:1px solid var(--beige);}
+.selbar :is(.selsw,.selsub){margin:6px -6px -6px;}
+html:not([data-mode=eink]) body #rBot{background:var(--surface) !important;border-top:1px solid var(--beige) !important;color:var(--text) !important;}
+html:not([data-mode=eink]) body #rBot :is(button,.navbtn,.btn){background:transparent !important;border-color:var(--beige) !important;color:var(--brown) !important;}
+html:not([data-mode=eink]) body #rBot :is(span,div,b,.ico,svg){color:var(--brown) !important;}
+html:not([data-mode=eink]) body #rBot button:active{background:var(--beige) !important;}
 html:not([data-mode=eink]) .selbar{background:var(--surface);color:var(--brown);border:1px solid var(--beige);box-shadow:0 6px 20px rgba(60,45,30,.18),0 1px 3px rgba(60,45,30,.1);}
 html:not([data-mode=eink]) .selbar .selmain button{color:var(--brown);}
 html:not([data-mode=eink]) .selbar .selmain button+button{border-left-color:var(--beige);}
@@ -548,7 +560,7 @@ html[data-mode=dark] .topbar h1#libTitle.plain{color:#B8B3A6;}
 .gaset{position:relative;display:inline-block;width:24px;height:24px;}
 .gaset .g{position:absolute;left:-1px;top:-2px;font-size:17px;font-weight:800;line-height:1;}
 .gaset svg{position:absolute;right:-5px;bottom:-4px;width:17px;height:17px;padding:1px;background:var(--surface);border-radius:50%;}
-html:not([data-mode=eink]) #rBot .gaset svg{background:var(--surface);}
+html:not([data-mode=eink]) body #rBot .gaset svg{background:var(--surface);}
 .readprev{background:var(--rbg);color:var(--rtext);border:1px solid var(--rborder);border-radius:12px;padding:14px;font-family:var(--rfont);font-size:var(--rsize);line-height:var(--rline);word-break:var(--rbreak,keep-all);text-align:justify;max-height:9.5em;overflow:hidden;}
 .switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--text);min-height:44px;}
 .switchrow input{width:24px;height:24px;accent-color:var(--btn);}
@@ -649,7 +661,7 @@ html:not([data-mode=eink]) #rTop{background:var(--surface);border-bottom:1px sol
 html:not([data-mode=eink]) #rTop :is(button,.navbtn,.btn){background:transparent !important;border-color:transparent !important;color:var(--brown) !important;}
 html:not([data-mode=eink]) #rTop :is(span,div,b,.ico,svg,h1){color:var(--text) !important;}
 #rTop .navbtn{min-height:40px;height:40px;}
-html:not([data-mode=eink]) #rBot{box-shadow:0 -4px 14px rgba(0,0,0,.12);}
+html:not([data-mode=eink]) body #rBot{box-shadow:0 -4px 14px rgba(0,0,0,.12);}
 html:not([data-mode=eink]) :is(#rTop,#rBot) :is(button,.navbtn,.btn){background:rgba(255,255,255,.07) !important;border-color:rgba(255,255,255,.2) !important;color:#F3EEE7 !important;}
 html:not([data-mode=eink]) :is(#rTop,#rBot) :is(span,div,b,.ico,svg){color:#F3EEE7;}
 .rbot{bottom:0;border-top:1px solid var(--beige);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px rgba(0,0,0,.1);}
@@ -1593,6 +1605,9 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.28 (51)</h4>
+      <p>· 읽기 화면 아래 메뉴에서 쪽 번호 줄을 빼서 얇게 하고, 아이콘마다 모서리가 살짝 둥근 칸으로 나눴어요. 드래그 메뉴도 칸을 조금 키워 같은 모양으로 맞췄어요.<br>
+      · 위쪽 책 제목이 늘 맨 왼쪽에서 시작해요(흐린 ← 단추를 뺐어요. 제목 끝 ›나 폰의 뒤로 가기로 이동해요).</p>
       <h4>2026.11.28 (50)</h4>
       <p>· 읽기 화면 아래쪽 가운데 메뉴와 드래그 메뉴를 글쓰기 도구 줄처럼 밝은 바탕으로 바꿨어요. 드래그 메뉴는 연한 테두리와 그림자로 글 위에 떠 있는 게 보여요.<br>
       · 드래그 메뉴의 메모 아이콘에서도 +를 뺐어요. 발췌문 추가 아이콘은 책 오른쪽 위 모서리에 +가 붙은 모양으로 바꿨어요.</p>
@@ -2937,7 +2952,7 @@ function renderReader(){
   pg=window._startPg||0;
   
   paintBody(e);
-  window._pm=isPhotoOnly(e);
+  window._pm=isPhotoOnly(e); document.body.classList.toggle('pmon',!!window._pm);
   document.getElementById('readPaper').style.display=window._pm?'none':'';
   document.getElementById('pStage').style.display=window._pm?'block':'none';
   if(window._pm){ PS.urls=[]; PS.i=0; document.getElementById('pStImg').removeAttribute('src'); loadStage(e,false); }
@@ -5725,7 +5740,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.28-50';
+const APP_VERSION='2026.11.28-51';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
