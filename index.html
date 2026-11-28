@@ -510,7 +510,7 @@ html[data-mode=dark] .topbar h1#libTitle.plain{color:#B8B3A6;}
 .gaset .g{position:absolute;left:-1px;top:-2px;font-size:17px;font-weight:800;line-height:1;}
 .gaset svg{position:absolute;right:-5px;bottom:-4px;width:17px;height:17px;padding:1px;background:var(--surface);border-radius:50%;}
 html:not([data-mode=eink]) #rBot .gaset svg{background:#5E574F;}
-.readprev{background:var(--rbg);color:var(--rtext);border:1px solid var(--rborder);border-radius:12px;padding:14px;font-family:var(--rfont);font-size:var(--rsize);line-height:var(--rline);word-break:keep-all;}
+.readprev{background:var(--rbg);color:var(--rtext);border:1px solid var(--rborder);border-radius:12px;padding:14px;font-family:var(--rfont);font-size:var(--rsize);line-height:var(--rline);word-break:var(--rbreak,keep-all);text-align:justify;max-height:9.5em;overflow:hidden;}
 .switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--text);min-height:44px;}
 .switchrow input{width:24px;height:24px;accent-color:var(--btn);}
 mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px;}
@@ -891,6 +891,7 @@ html[data-mode=eink]{--rcbg:#FFFFFF;--rcln:#000000;--rcln2:#999999;--rctx:#00000
 .modal{zoom:var(--uz,1);}
 .tab .fsico{display:flex;align-items:baseline;justify-content:center;height:22px;font-weight:800;line-height:1;}
 .tab .fsico .s{font-size:11px;opacity:.5;}
+.tab .fsico{color:var(--ico2);} .tab.on .fsico{color:var(--btn);}
 .inuse{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;font-family:"PretendardM",sans-serif;padding:2px 5px;border-radius:6px;background:var(--btn);color:#fff;vertical-align:2px;}
 .selbar .inuse{background:rgba(255,255,255,.9);color:#5E574F;}
 .ftreset{border-style:dashed !important;font-size:13px !important;opacity:.9;}
@@ -963,7 +964,7 @@ html[data-theme=sky]:not([data-mode=eink]):not([data-mode=dark]) .tdband{--rcbg:
 html[data-theme=mocha]:not([data-mode=eink]) .tdband{--rcbg:#353029;--cdbd:#4A4238;--rctag:#C9A898;--rcq:#CFC3B4;--rcchev:#A98A7C;--cdtx:#EFE6D8;}
 .tdband{position:relative;border:1.5px solid var(--cdbd);border-radius:5px;background:var(--rcbg);padding:12px 38px 12px 18px;cursor:pointer;overflow:hidden;}
 .tdband:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--btn);}
-.tdband .bh{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--rctag);margin-bottom:3px;}
+.tdband .bh{margin-right:-20px;display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--rctag);margin-bottom:3px;}
 .tdband .bt{font-size:15px;font-weight:700;color:var(--cdtx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .tdband .bp{font-size:12.5px;line-height:1.55;color:var(--rcq);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .tdband .bc{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--rcchev);}
@@ -1362,7 +1363,6 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
   <div class="secdiv">새 발췌문 기본값</div>
   <div class="card" style="padding:4px 16px;">
     <label class="setrow" style="cursor:default"><span>문단 첫 글자 들여쓰기</span><input type="checkbox" id="sIndent" onchange="setOpt('indentLast',this.checked)" style="width:24px;height:24px;accent-color:var(--btn)"></label>
-    <label class="setrow" style="cursor:default"><span>소제목 자동 인식</span><input type="checkbox" id="sHead" onchange="setOpt('headLast',this.checked)" style="width:24px;height:24px;accent-color:var(--btn)"></label>
   </div>
   <div class="secdiv">기타</div>
   <div class="card" style="padding:4px 16px;">
@@ -1553,6 +1553,11 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.28 (48)</h4>
+      <p>· 읽기 설정에서 ‘양쪽 맞춤’을 뺐어요. 본문은 늘 양쪽 맞춤이고, 문단별 정렬은 편집 화면 ⋯ › 정렬에서 바꿔요.<br>
+      · ‘한글 잘림 허용’을 ‘단어 잘림 허용’으로 바꿨어요. 위 예시 문장에서 켜고 끌 때 줄 끝 단어가 넘어가는 차이가 바로 보여요.<br>
+      · ‘소제목 자동 인식’을 없앴어요. 지금 자동으로 소제목이 붙어 있던 줄은 그대로 소제목으로 남겨 두었고, 앞으로는 ⋯ › 단계로 정해요.<br>
+      · 아래쪽 ‘가가’ 아이콘이 다른 아이콘처럼 테마 색을 따라요. 이어 읽기의 쪽 표시를 오늘의 문장 오른쪽 끝에 맞췄어요.</p>
       <h4>2026.11.28 (47)</h4>
       <p>· 읽기 설정(가✱)과 편집 화면 ⋯ › 간격에 ‘문단 사이 여백’ 켜기/끄기가 생겼어요. 빈 줄이 몇 개 들어 있든 문단 사이가 한 줄(켜기) 또는 붙여서(끄기) 똑같이 보이고, 편집 화면도 같은 모양으로 보여요.<br>
       · 읽기 화면 가운데 메뉴 위쪽에 ‘발췌문 추가’(책+) 아이콘이 생겼어요. 지금 읽는 책으로 새 발췌문을 바로 써요. 메모 아이콘의 +는 뺐고, 사진 아이콘도 뺐어요. 위쪽 줄은 더 얇고 밝게 바꿨어요.<br>
@@ -1981,7 +1986,7 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
   <div class="modal"><button class="xbtn xl" aria-label="닫기" onclick="closeModal('readSetBg')">✕</button><button class="xbtn ok" aria-label="완료" onclick="closeModal('readSetBg')">✓</button>
     <h3 class="ctr">읽기 설정</h3>
     <div class="savedtag" id="savedTag2" style="text-align:center;margin:-6px 0 8px;"></div>
-    <div class="readprev" id="rsPrev">미래는 오늘 읽는 한 줄에서 시작됩니다.</div>
+    <div class="readprev" id="rsPrev">미래는 오늘 읽는 한 줄에서 시작됩니다. 마음에 새기고 싶은 문장을 천천히 옮겨 적으면 생각이 깊어지고 문장은 오래도록 남습니다.</div>
     <div id="rsControlsM"></div>
   </div>
 </div>
@@ -2729,7 +2734,7 @@ function openExcerptEditor(excerptId){
   if(excerptId){
     const e = DATA.excerpts.find(x=>x.id===excerptId);
     currentOcrRaw = e.ocrRaw||''; exFmt={marks:cl(e.marks),hd:cl(e.hd),al:cl(e.al),ix:cl(e.ix),ls:cl(e.ls),qt:cl(e.qt),pl:cl(e.pl),base:e.body||''};
-    document.getElementById('exPage').value = e.page||''; document.getElementById('exDate').value=inputDate(e.createdAt); document.getElementById('exIndent').checked=(e.indent!==false); document.getElementById('exHead').checked=(e.autoHead!==false);
+    document.getElementById('exPage').value = e.page||''; document.getElementById('exDate').value=inputDate(e.createdAt); document.getElementById('exIndent').checked=(e.indent!==false); document.getElementById('exHead').checked=false;
     document.getElementById('exTitle').value = e.title||'';
     document.getElementById('exBody').value = e.body||'';
     document.getElementById('exMemo').value = e.memo||'';
@@ -3339,7 +3344,7 @@ const ED_PANEL=[['글자',[['font','<span class="tg">가</span>','글꼴'],['siz
 const ED_COLORS=[['','기본','var(--rtext)'],['#B03A2E','빨강','#B03A2E'],['#2A5D9F','파랑','#2A5D9F'],['#2E7D4F','초록','#2E7D4F'],['#7A7F87','회색','#7A7F87']];
 const ED_SIZES=[[0.85,'작게'],[0,'보통'],[1.15,'크게'],[1.3,'더 크게']];
 const ED={undo:[],redo:[],lastPush:0,sel:null,typing:true,popOwner:null};
-const ED_EX={kind:'ex',host:()=>document.getElementById('exEd'),getF:()=>exFmt,setF:v=>{ exFmt=v; },ta:()=>document.getElementById('exBody'),ind:()=>document.getElementById('exIndent').checked,head:()=>document.getElementById('exHead').checked};
+const ED_EX={kind:'ex',host:()=>document.getElementById('exEd'),getF:()=>exFmt,setF:v=>{ exFmt=v; },ta:()=>document.getElementById('exBody'),ind:()=>document.getElementById('exIndent').checked,head:()=>false};
 let _mwF={marks:[],hd:[],al:[],ix:[],ls:[],qt:[],pl:[],base:''};
 const ED_MW={kind:'mw',host:()=>document.getElementById('mwText'),getF:()=>_mwF,setF:v=>{ _mwF=v; },ta:()=>null,ind:()=>false,head:()=>false};
 ED.ctx=ED_EX;
@@ -3552,7 +3557,7 @@ async function draftResume(){
     openExcerptEditor(ed);
     const set=(id,val)=>{ const el=document.getElementById(id); if(el&&val!=null) el.value=val; };
     set('exPage',m.page); set('exDate',m.date); set('exTitle',m.title); set('exBody',m.body); set('exMemo',m.memo);
-    document.getElementById('exIndent').checked=!!m.indent; document.getElementById('exHead').checked=!!m.head; document.getElementById('keepPhotos').checked=m.keep!==false;
+    document.getElementById('exIndent').checked=!!m.indent; document.getElementById('exHead').checked=false; document.getElementById('keepPhotos').checked=m.keep!==false;
     exFmt=m.fmt||exFmt; currentOcrRaw=m.ocrRaw||''; removedPhotoIds=(m.removed||[]).slice();
     photos=[]; let miss=0;
     for(const x of (m.ph||[])){
@@ -4233,6 +4238,8 @@ function fmtRestore(e,sn){ const o=JSON.parse(sn); let memo=(e.marks||[]).filter
 function fmtUndo(){ const e=curEx(); if(!e||FH.id!==e.id||!FH.undo.length){ showToast('되돌릴 서식 변경이 없어요.'); return; } FH.redo.push(fmtSnap(e)); fmtRestore(e,FH.undo.pop()); fmtFin(e); showToast('되돌렸어요.'); }
 function fmtRedo(){ const e=curEx(); if(!e||FH.id!==e.id||!FH.redo.length){ showToast('다시 할 변경이 없어요.'); return; } FH.undo.push(fmtSnap(e)); fmtRestore(e,FH.redo.pop()); fmtFin(e); showToast('다시 적용했어요.'); }
 { const _pb=paintBody; paintBody=function(e,h){ const r=_pb.apply(this,arguments); if(!h){ try{ rexTitle(e); }catch(x){} if(document.querySelector('#readerBody .mf')) setTimeout(()=>document.querySelectorAll('#readerBody .mf').forEach(x=>x.classList.add('mfoff')),1500); } return r; }; }
+{ const _hr=headRanges; headRanges=function(e){ const r=_hr(e); try{ if(e&&e.id&&e.autoHead!==false&&DATA.excerpts.indexOf(e)>=0){ const man=e.hd||[]; const add=r.filter(h=>!man.some(x=>x.s<h.e&&x.e>h.s)).map(h=>({id:uid(),t:h.lv===1?'H':'h',s:h.s,e:h.e})); e.hd=man.concat(add); e.autoHead=false; clearTimeout(window._migT); window._migT=setTimeout(()=>{ try{ save(); }catch(x){} },600); } }catch(x){} return r; }; }
+setTimeout(()=>{ try{ DATA.excerpts.forEach(e=>{ if(!e.deleted&&e.autoHead!==false) headRanges(e); }); }catch(x){} },300);
 function fmtFin(e){ e.updatedAt=Date.now(); save(); window.getSelection().removeAllRanges(); hideSelBar(); paintBody(e); layoutPages(); }
 function brkAt(e,from,to){
   const old=e.body||''; const nb=old.slice(0,from)+'\n\n'+old.slice(to);
@@ -4770,7 +4777,7 @@ function applyReading(){
   const r=RS(); let t=THEMES[r.theme]||THEMES.beige; const st=document.documentElement.style;
   if(document.documentElement.getAttribute('data-mode')==='eink') t={bg:'#FFFFFF',tx:'#000000',bd:'#000000',memo:'#E6E6E6',bb:'#E6E6E6',bl:'#000000',bt:'#000000'};
   st.setProperty('--rbandbg',t.bb||t.memo); st.setProperty('--rbandbd',t.bl||t.bd); st.setProperty('--rbandtx',t.bt||t.tx); st.setProperty('--rbg',t.bg); st.setProperty('--rtext',t.tx); st.setProperty('--rborder',t.bd); st.setProperty('--rmemo',t.memo);
-  st.setProperty('--ralign',r.just===false?'left':'justify'); st.setProperty('--rbreak',r.cut===false?'keep-all':'normal'); st.setProperty('--rsize',r.size+'px'); st.setProperty('--rline',r.line);
+  st.setProperty('--ralign','justify'); st.setProperty('--rbreak',r.cut===false?'keep-all':'normal'); st.setProperty('--rsize',r.size+'px'); st.setProperty('--rline',r.line);
   document.documentElement.classList.toggle('pg0',r.pgap===false); st.setProperty('--rfont',FONTS[fontKey(r.font)].f); st.setProperty('--rpad',(r.pad==null?16:r.pad)+'px');
 }
 function rsSet(k,v){ const r=RS(); r[k]=v; if(k==='flow') pg=0; if(k==='font'&&document.fonts&&document.fonts.load){ document.fonts.load('16px '+FONTS[fontKey(v)].f.split(',')[0]).then(()=>{ if(document.getElementById('reader').classList.contains('active')) layoutPages(); }); } r.size=Math.max(14,Math.min(34,r.size)); r.pad=Math.max(0,Math.min(40,Math.round((r.pad==null?16:r.pad)/4)*4)); r.line=Math.max(1.3,Math.min(2.4,Math.round(r.line*10)/10)); save(); applyReading(); renderRsControls(); if(document.getElementById('reader').classList.contains('active')) layoutPages(); flashSaved(); }
@@ -4783,9 +4790,8 @@ function renderRsControls(){
   <div class="sectitle" style="margin-top:4px">글꼴</div>
   <div class="fontgrid hsc">${FONT_LIST().map(k=>`<button class="fontchip ${fontKey(r.font)===k?'on':''}" style="font-family:${FONTS[k].f}" onclick="rsSet('font','${k}')">${FONTS[k].n}${fontKey(r.font)===k?'<span class="inuse">사용 중</span>':''}</button>`).join('')}</div>
   <div class="ctlrow"><span class="lab">읽는 방식</span><button class="segbtn ${r.flow==='scroll'?'on':''}" onclick="rsSet('flow','scroll')">스크롤</button><button class="segbtn ${r.flow==='page'?'on':''}" onclick="rsSet('flow','page')">쪽 넘기기</button></div>
-  <div class="ocrpair"><label class="ocropt"><input type="checkbox" ${r.just!==false?'checked':''} onchange="rsSet('just',this.checked)"> 양쪽 맞춤</label>
-  <label class="ocropt"><input type="checkbox" ${r.cut!==false?'checked':''} onchange="rsSet('cut',this.checked)"> 한글 잘림 허용</label></div>
-  <div class="ocrpair"><label class="ocropt"><input type="checkbox" ${r.pgap!==false?'checked':''} onchange="rsSet('pgap',this.checked)"> 문단 사이 여백</label></div>
+  <div class="ocrpair"><label class="ocropt"><input type="checkbox" ${r.cut!==false?'checked':''} onchange="rsSet('cut',this.checked)"> 단어 잘림 허용</label>
+  <label class="ocropt"><input type="checkbox" ${r.pgap!==false?'checked':''} onchange="rsSet('pgap',this.checked)"> 문단 사이 여백</label></div>
   <button class="btn txt" style="width:100%;margin-top:12px;" onclick="resetReading()">기본값으로 되돌리기</button>`;
   const keep={}; ['rsControls','rsControlsM'].forEach(id=>{ const el=document.getElementById(id); if(el){ keep[id]=[...el.querySelectorAll('.hsc')].map(x=>x.scrollLeft); keep[id+'y']=el.scrollTop; } });
   ['rsControls','rsControlsM'].forEach(id=>{const el=document.getElementById(id); if(el){ el.innerHTML=html; const k=keep[id]; if(k){ el.querySelectorAll('.hsc').forEach((x,i)=>{ x.scrollLeft=k[i]||0; }); el.scrollTop=keep[id+'y']||0; } else el.querySelectorAll('.hsc .on').forEach(o=>{ try{ o.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} }); }});
@@ -5644,7 +5650,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.28-47';
+const APP_VERSION='2026.11.28-48';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
