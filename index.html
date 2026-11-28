@@ -108,6 +108,25 @@ html[data-mode=dark] .notice{background:#3A3936;border-color:#4A4945;color:#E8E6
 .edtb svg,.edpn svg{width:22px;height:22px;}
 .edpn{position:fixed;left:0;right:0;bottom:0;z-index:56;display:none;background:var(--ivory);border-top:1px solid var(--beige);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));}
 .edpn.show{display:block;}
+html:not([data-mode=eink]) #rBot{background:var(--surface) !important;border-top:1px solid var(--beige) !important;color:var(--text) !important;}
+html:not([data-mode=eink]) #rBot :is(button,.navbtn,.btn){background:transparent !important;border-color:var(--beige) !important;color:var(--brown) !important;}
+html:not([data-mode=eink]) #rBot :is(span,div,b,.ico,svg){color:var(--brown) !important;}
+html:not([data-mode=eink]) #rBot button:active{background:var(--beige) !important;}
+html:not([data-mode=eink]) .selbar{background:var(--surface);color:var(--brown);border:1px solid var(--beige);box-shadow:0 6px 20px rgba(60,45,30,.18),0 1px 3px rgba(60,45,30,.1);}
+html:not([data-mode=eink]) .selbar .selmain button{color:var(--brown);}
+html:not([data-mode=eink]) .selbar .selmain button+button{border-left-color:var(--beige);}
+html:not([data-mode=eink]) .selbar .selmain+.selmain,html:not([data-mode=eink]) .selbar :is(.selsw,.selsub){border-top-color:var(--beige);}
+html:not([data-mode=eink]) .selbar .selmain button:active{background:var(--beige);}
+html:not([data-mode=eink]) .selbar .selmain button.on{background:var(--beige);box-shadow:none;}
+html:not([data-mode=eink]) .selbar .selsw .sw{border-color:rgba(0,0,0,.12);}
+html:not([data-mode=eink]) .selbar .selsw .swnone{border-color:var(--beige);}
+html:not([data-mode=eink]) .selbar .selsw .swnone::after{border-top-color:var(--ic2,#9A8F84);}
+html:not([data-mode=eink]) .selbar .selul .ulc{border-color:rgba(0,0,0,.1);}
+html:not([data-mode=eink]) .selbar .selul :is(.ulc,.ulw).on{outline-color:var(--brown);}
+html:not([data-mode=eink]) .selbar .selul .ulw{border-color:var(--beige);}
+html:not([data-mode=eink]) .selbar .selul .ulw i{background:var(--brown);}
+html:not([data-mode=eink]) .selbar .selul .ulsep{background:var(--beige);}
+html:not([data-mode=eink]) .selbar .selsub button{border-color:var(--beige);color:var(--brown);}
 .camscr{position:fixed;inset:0;z-index:95;background:#000;display:none;}
 .camscr.show{display:block;}
 .camscr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
@@ -529,7 +548,7 @@ html[data-mode=dark] .topbar h1#libTitle.plain{color:#B8B3A6;}
 .gaset{position:relative;display:inline-block;width:24px;height:24px;}
 .gaset .g{position:absolute;left:-1px;top:-2px;font-size:17px;font-weight:800;line-height:1;}
 .gaset svg{position:absolute;right:-5px;bottom:-4px;width:17px;height:17px;padding:1px;background:var(--surface);border-radius:50%;}
-html:not([data-mode=eink]) #rBot .gaset svg{background:#5E574F;}
+html:not([data-mode=eink]) #rBot .gaset svg{background:var(--surface);}
 .readprev{background:var(--rbg);color:var(--rtext);border:1px solid var(--rborder);border-radius:12px;padding:14px;font-family:var(--rfont);font-size:var(--rsize);line-height:var(--rline);word-break:var(--rbreak,keep-all);text-align:justify;max-height:9.5em;overflow:hidden;}
 .switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--text);min-height:44px;}
 .switchrow input{width:24px;height:24px;accent-color:var(--btn);}
@@ -1299,7 +1318,7 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
   <div class="rtop" id="rTop"><div class="rtopin"><button class="navbtn pvb" type="button" onclick="goBack()" aria-label="편집 계속" style="padding:0 10px;">← 편집 계속</button><span class="pvt">미리보기</span><button class="navbtn pvb pvflow" type="button" id="pvFlowBtn" onclick="pvFlowToggle()" aria-label="넘김 방식 바꾸기">스크롤</button><button class="navbtn pvb" type="button" onclick="pvSave()" aria-label="편집 완료" style="padding:0 10px;font-weight:700;">편집 완료</button>
     <button class="navbtn" id="rBackBtn" onclick="goBack()" aria-label="이전">←</button>
     <div class="rtitle"><h1 id="readerTitle" onclick="readerToBook()" role="link">발췌문</h1><div class="readmeta" id="readerMeta"></div></div>
-    <button class="navbtn" id="rAddBtn" onclick="addFromReader()" aria-label="발췌문 추가" style="width:48px;padding:0;display:flex;align-items:center;justify-content:center;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v14H6.5A2.5 2.5 0 0 0 4 19.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19v-5"/><path d="M11.5 6.5v6M8.5 9.5h6"/></svg></button>
+    <button class="navbtn" id="rAddBtn" onclick="addFromReader()" aria-label="발췌문 추가" style="width:48px;padding:0;display:flex;align-items:center;justify-content:center;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6H6.5A2.5 2.5 0 0 0 4 8.5v11"/><path d="M16 12v6H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H16v-5"/><path d="M19 1.5v7M15.5 5h7"/></svg></button>
     <button class="navbtn mainbtn2" onclick="goMain()" aria-label="전체 책장" style="width:48px;padding:0;display:flex;align-items:center;justify-content:center;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h16v17H4z"/><path d="M4 12h16"/><path d="M8 5.5v4.5M11.5 6.5v3.5M15.5 5.5v4.5"/><path d="M8 14.5v4M12 15.5v3M16 14.5v4"/></svg></button>
     
   </div></div>
@@ -1408,7 +1427,7 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
 
 <!-- 선택 메뉴 -->
 <div class="selbar" id="selBar" onpointerdown="selBarTouch()" onmousedown="event.preventDefault()">
-  <div class="selmain selrow1"><button type="button" aria-label="하이라이트" onclick="selToggleHl()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.6 14.4 7.6-7.6a1.7 1.7 0 0 1 2.4 2.4L12 16.8z"/><path d="m9.6 14.4-3 3 1.2 1.9 4.2-.5"/><path d="M3.5 21.2h9.5" stroke="#FFE066" stroke-width="3.2"/></svg></button><button type="button" aria-label="굵게" onclick="selApply('b')"><b class="gl">B</b></button><button type="button" aria-label="밑줄" onclick="selApply('u')"><u class="gl">U</u></button><button type="button" aria-label="서식 지우기" onclick="selSubOpen('clr')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 20-4.5-4.5a2 2 0 0 1 0-2.8L13 3.2a2 2 0 0 1 2.8 0l4.9 4.9a2 2 0 0 1 0 2.8L12 19.6a2 2 0 0 1-1.4.4H8zM9 9l6 6M12 20h8"/></svg></button><button type="button" id="selPkBtn" aria-label="핵심 문장 ★" onclick="selPick()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></svg></button></div><div class="selmain selrow3"><button type="button" id="selMemoBtn" aria-label="부분 메모" onclick="selMemo()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12.5v5M9.5 15h5"/></svg></button><button type="button" aria-label="복사" onclick="selCopy()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6A2 2 0 0 0 4 6v7.5A2 2 0 0 0 6 15.5h2.5"/></svg></button><button type="button" id="selUndoBtn" aria-label="되돌리기" onclick="fmtUndo()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" id="selRedoBtn" aria-label="다시 하기" onclick="fmtRedo()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button type="button" id="selAiBtn" aria-label="AI와 Q&amp;A" onclick="aiqOpen()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><text x="12" y="14.2" text-anchor="middle" font-size="7.6" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">AI</text></svg></button></div><span id="selHeadBtn" style="display:none"></span><span id="selImgBtn" style="display:none"></span><div class="selsub" id="selSub"></div>
+  <div class="selmain selrow1"><button type="button" aria-label="하이라이트" onclick="selToggleHl()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.6 14.4 7.6-7.6a1.7 1.7 0 0 1 2.4 2.4L12 16.8z"/><path d="m9.6 14.4-3 3 1.2 1.9 4.2-.5"/><path d="M3.5 21.2h9.5" stroke="#FFE066" stroke-width="3.2"/></svg></button><button type="button" aria-label="굵게" onclick="selApply('b')"><b class="gl">B</b></button><button type="button" aria-label="밑줄" onclick="selApply('u')"><u class="gl">U</u></button><button type="button" aria-label="서식 지우기" onclick="selSubOpen('clr')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 20-4.5-4.5a2 2 0 0 1 0-2.8L13 3.2a2 2 0 0 1 2.8 0l4.9 4.9a2 2 0 0 1 0 2.8L12 19.6a2 2 0 0 1-1.4.4H8zM9 9l6 6M12 20h8"/></svg></button><button type="button" id="selPkBtn" aria-label="핵심 문장 ★" onclick="selPick()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></svg></button></div><div class="selmain selrow3"><button type="button" id="selMemoBtn" aria-label="부분 메모" onclick="selMemo()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13.5h8M8 17h5"/></svg></button><button type="button" aria-label="복사" onclick="selCopy()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6A2 2 0 0 0 4 6v7.5A2 2 0 0 0 6 15.5h2.5"/></svg></button><button type="button" id="selUndoBtn" aria-label="되돌리기" onclick="fmtUndo()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" id="selRedoBtn" aria-label="다시 하기" onclick="fmtRedo()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button type="button" id="selAiBtn" aria-label="AI와 Q&amp;A" onclick="aiqOpen()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><text x="12" y="14.2" text-anchor="middle" font-size="7.6" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">AI</text></svg></button></div><span id="selHeadBtn" style="display:none"></span><span id="selImgBtn" style="display:none"></span><div class="selsub" id="selSub"></div>
   <div class="selsw" id="selSw"><button type="button" class="sw swnone" aria-label="하이라이트 없음" onclick="selApply('hlnone')"></button><span id="swatchRow" style="display:flex;gap:8px;"></span></div>
   <div class="selsw selul" id="selUl"></div>
 </div>
@@ -1574,6 +1593,9 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.28 (50)</h4>
+      <p>· 읽기 화면 아래쪽 가운데 메뉴와 드래그 메뉴를 글쓰기 도구 줄처럼 밝은 바탕으로 바꿨어요. 드래그 메뉴는 연한 테두리와 그림자로 글 위에 떠 있는 게 보여요.<br>
+      · 드래그 메뉴의 메모 아이콘에서도 +를 뺐어요. 발췌문 추가 아이콘은 책 오른쪽 위 모서리에 +가 붙은 모양으로 바꿨어요.</p>
       <h4>2026.11.28 (49)</h4>
       <p>· ‘사진 촬영’과 ‘+’를 누르면 앱 안 카메라가 열려요. 폰 설정과 상관없이 늘 뒤쪽 카메라로 찍고, 여러 장을 연달아 찍은 뒤 ‘완료’를 누르면 한꺼번에 들어가요. 카메라 앱으로 넘어가지 않아서 찍던 사진이 사라질 걱정도 줄었어요.<br>
       · 어둡거나 그늘진 곳에서는 카메라 화면 아래 ‘폰 카메라 앱으로 찍기’로 예전처럼 찍을 수 있어요.<br>
@@ -5703,7 +5725,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.28-49';
+const APP_VERSION='2026.11.28-50';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
