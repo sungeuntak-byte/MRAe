@@ -108,6 +108,26 @@ html[data-mode=dark] .notice{background:#3A3936;border-color:#4A4945;color:#E8E6
 .edtb svg,.edpn svg{width:22px;height:22px;}
 .edpn{position:fixed;left:0;right:0;bottom:0;z-index:56;display:none;background:var(--ivory);border-top:1px solid var(--beige);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));}
 .edpn.show{display:block;}
+.camscr{position:fixed;inset:0;z-index:95;background:#000;display:none;}
+.camscr.show{display:block;}
+.camscr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.camflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s;}
+.camflash.on{opacity:.7;transition:none;}
+.camtop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:linear-gradient(rgba(0,0,0,.45),transparent);color:#fff;}
+.camtop #camMsg{font-size:14px;opacity:.85;}
+.camx{width:44px;height:44px;border:none;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:20px;}
+.camok{min-height:40px;padding:0 16px;border:none;border-radius:10px;background:var(--btn);color:#fff;font-size:15px;font-weight:700;}
+.camok:disabled{opacity:.4;}
+.cambot{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.55));text-align:center;}
+.camrow{display:flex;align-items:center;justify-content:space-between;max-width:420px;margin:0 auto 8px;}
+.camshut{width:74px;height:74px;border-radius:50%;border:5px solid rgba(255,255,255,.9);background:#fff;box-shadow:inset 0 0 0 3px #000;}
+.camshut:active{transform:scale(.94);}
+.camthumb,.camsp{width:52px;height:52px;}
+.camthumb{border-radius:8px;background:#222 center/cover no-repeat;border:2px solid rgba(255,255,255,.6);position:relative;visibility:hidden;}
+.camthumb.on{visibility:visible;}
+.camthumb b{position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:var(--btn);color:#fff;font-size:12px;line-height:20px;padding:0 5px;}
+.camalt{border:none;background:none;color:rgba(255,255,255,.6);font-size:12.5px;text-decoration:underline;text-underline-offset:3px;padding:6px;}
+.camnote{color:rgba(255,255,255,.45);font-size:11.5px;margin-top:2px;}
 .blk.pp{margin:0 0 var(--lh1,1.6em);} html.pg0 .blk.pp{margin-bottom:0;} .blk.pp.last{margin-bottom:0;} .mvrich .gapx,#readerBody .gapx{display:none;}
 .blk.qt.qtp,.blk.al.alp{margin-top:0 !important;} .blk.qt.qtn,.blk.al.aln{margin-bottom:0 !important;}
 .tipbar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:85;display:none;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--btn);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:9px 10px 9px 14px;max-width:460px;margin:0 auto;}
@@ -708,8 +728,9 @@ html:not([data-mode=eink]) :is(#rTop,#rBot) :is(span,div,b,.ico,svg){color:#F3EE
 #memoWrite .mwbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:480px;margin:0 auto;box-sizing:border-box;padding:12px 18px 28px;}
 #memoWrite .mwta{min-height:160px;}
 #mwTitle{font-size:16.5px;}
-.mwhead{font-size:20px;font-weight:800;color:var(--text);line-height:1.45;background:none;border-bottom:1.5px solid var(--beige);padding:2px 2px 10px;margin:0 0 14px;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;}
+.mwhead{font-size:18px;font-weight:600;color:#6B6157;line-height:1.45;background:none;border-bottom:1.5px solid var(--beige);padding:2px 2px 10px;margin:0 0 14px;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;}
 .mwhead{text-align:justify;word-break:break-all;}
+html[data-mode=dark] .mwhead{color:#C9BFB2;}
 html:has(#memoWrite.active){overflow:hidden;}
 .mwta:empty:before{content:attr(data-ph);color:#858279;font-size:14px;}
 .mwq{font-family:var(--rfont);font-size:calc(var(--rsize) + 2px);line-height:1.6;font-weight:600;background:var(--beige);color:var(--text);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
@@ -1247,7 +1268,7 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
   <div class="notice" id="embedNotice" style="display:none;">지금 이 화면(앱 안의 미리보기)에서는 사진 창이 열리지 않을 수 있어요. 파일을 내려받아 크롬이나 삼성 인터넷에서 열어 주세요.</div>
   <button type="button" class="phfold" id="phFold" onclick="phFoldToggle()"></button>
   <div class="photobtns">
-    <button class="btn primary withico" type="button" onclick="document.getElementById('camInput').click()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>사진 촬영</button>
+    <button class="btn primary withico" type="button" onclick="camOpen('ex')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>사진 촬영</button>
     <button class="btn outline withico" type="button" onclick="document.getElementById('galInput').click()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5L6 20"/></svg>사진 선택</button>
     <button class="btn ghost morebtn2" type="button" id="exMoreBtn" aria-label="세부 설정" onclick="openExOpt()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
     <input id="camInput" type="file" accept="image/*" capture="environment" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" onchange="addPhotos(this)">
@@ -1257,7 +1278,7 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <div class="aprow"><span style="font-size:14px;flex:none;">새 사진의 쪽</span><input type="text" id="apPage" inputmode="numeric" autocomplete="off" placeholder="예: 52" oninput="apUpd()"></div>
     <label class="ocropt" style="margin-top:6px;"><input type="checkbox" id="apAuto" checked onchange="apUpd()"> 쪽수 자동 정리 (아래 ‘쪽’에 반영)</label></div>
   <div class="thumbs" id="thumbs"></div>
-  <div class="addpick" id="addPick"><button class="btn primary" type="button" onclick="document.getElementById('addPick').classList.remove('show');document.getElementById('camInput').click()">촬영</button><button class="btn outline" type="button" onclick="document.getElementById('addPick').classList.remove('show');document.getElementById('galInput').click()">선택</button></div>
+  <div class="addpick" id="addPick"><button class="btn primary" type="button" onclick="document.getElementById('addPick').classList.remove('show');camOpen('ex')">촬영</button><button class="btn outline" type="button" onclick="document.getElementById('addPick').classList.remove('show');document.getElementById('galInput').click()">선택</button></div>
   <div class="ocrrow"><button class="btn primary" id="ocrBtn" onclick="runOcr()">글자 인식</button><button class="btn outline" type="button" id="aiExBtn" onclick="aiExtract()">AI에 공유해 추출 ✦</button></div>
   <button class="btn outline" id="engBtn" style="display:none;width:100%;margin-top:6px;" onclick="runEng()">영어 보정</button>
   <button class="btn ghost" id="ocrCancelBtn" type="button" style="display:none;width:100%;margin-top:6px;" onclick="ocrCancelDo()">인식 취소</button>
@@ -1553,6 +1574,10 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
     <h3>새 소식</h3>
     <div class="updbanner" id="newsUpd" style="display:none;margin:0 0 12px;"><span>🔔 새 업데이트가 있어요</span><button type="button" onclick="askConfirm('업데이트할까요? 저장한 글과 사진은 그대로 유지됩니다.',applyUpdate)">업데이트 적용</button></div>
     <div class="noticebody guidebody">
+      <h4>2026.11.28 (49)</h4>
+      <p>· ‘사진 촬영’과 ‘+’를 누르면 앱 안 카메라가 열려요. 폰 설정과 상관없이 늘 뒤쪽 카메라로 찍고, 여러 장을 연달아 찍은 뒤 ‘완료’를 누르면 한꺼번에 들어가요. 카메라 앱으로 넘어가지 않아서 찍던 사진이 사라질 걱정도 줄었어요.<br>
+      · 어둡거나 그늘진 곳에서는 카메라 화면 아래 ‘폰 카메라 앱으로 찍기’로 예전처럼 찍을 수 있어요.<br>
+      · 메모 화면의 제목 줄을 조금 작고 차분한 색으로 바꿨어요.</p>
       <h4>2026.11.28 (48)</h4>
       <p>· 읽기 설정에서 ‘양쪽 맞춤’을 뺐어요. 본문은 늘 양쪽 맞춤이고, 문단별 정렬은 편집 화면 ⋯ › 정렬에서 바꿔요.<br>
       · ‘한글 잘림 허용’을 ‘단어 잘림 허용’으로 바꿨어요. 위 예시 문장에서 켜고 끌 때 줄 끝 단어가 넘어가는 차이가 바로 보여요.<br>
@@ -1942,7 +1967,7 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
   <div class="modal"><button class="xbtn" aria-label="닫기" onclick="closeModal('imSrcBg')">✕</button>
     <h3>이미지 넣기</h3>
     <div class="imrow">
-      <button type="button" class="btn primary" onclick="document.getElementById('imCam').click()">사진 찍기</button>
+      <button type="button" class="btn primary" onclick="closeModal('imSrcBg'); camOpen('im')">사진 찍기</button>
       <button type="button" class="btn outline" onclick="document.getElementById('imGal').click()">갤러리에서 고르기</button>
       <div id="imOrgWrap" style="display:none"><div class="hint" style="margin:6px 0 0;text-align:left;">이 발췌문의 원본 사진</div><div id="imOrg"></div></div>
     </div>
@@ -2080,6 +2105,12 @@ html[data-theme=mocha][data-mode=dark]{--ivory:#2B2622;--surface:#353029;--text:
   <div class="pvbox" id="pvBox" onclick="pvZoom()"><img id="pvImg" alt="원본 사진"></div>
   <div class="pvbot"><button type="button" id="pvPrev" onclick="pvStep(-1)">‹ 이전</button><button type="button" id="pvCrop" onclick="pvCrop()">자르기</button><button type="button" id="pvReplace" onclick="document.getElementById('pvFile').click()">교체</button><button type="button" id="pvDel" onclick="pvDelete()">삭제</button><button type="button" id="pvReocr" onclick="pvReocr()">재인식</button><button type="button" id="pvNext" onclick="pvStep(1)">다음 ›</button></div>
   <input id="pvFile" type="file" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" onchange="pvReplaceFile(this)">
+</div>
+<div class="camscr" id="camScr" aria-label="사진 촬영">
+  <video id="camVid" playsinline muted autoplay></video><div class="camflash" id="camFlash"></div>
+  <div class="camtop"><button type="button" class="camx" onclick="camClose(false)" aria-label="닫기">✕</button><span id="camMsg"></span><button type="button" class="camok" id="camOk" onclick="camClose(true)">완료</button></div>
+  <div class="cambot"><div class="camrow"><div class="camthumb" id="camThumb"></div><button type="button" class="camshut" id="camShut" onclick="camShoot()" aria-label="찍기"></button><div class="camsp"></div></div>
+    <button type="button" class="camalt" onclick="camNative()">폰 카메라 앱으로 찍기</button><div class="camnote">어둡거나 그늘진 곳에서는 폰 카메라 앱이 더 선명하게 찍어요</div></div>
 </div>
 <div class="toast" id="toast"></div><div class="tipbar" id="tipBar" role="status"><span id="tipTxt"></span><button type="button" onclick="tipClose()">알겠어요</button></div><div class="modal-bg" id="fsBg" onclick="closeOnBg(event,'fsBg')">
   <div class="modal"><button class="xbtn" aria-label="닫기" onclick="closeModal('fsBg')">✕</button>
@@ -3581,6 +3612,27 @@ window.addEventListener('pagehide',()=>{ try{ draftSave(); }catch(e){} });
 /* ---------- 사진 + 글자 인식(OCR) ---------- */
 let photos = [];
 let currentOcrRaw = '';
+let _cam=null;
+async function camOpen(kind){ const nat=()=>document.getElementById(kind==='im'?'imCam':'camInput').click();
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){ nat(); return; }
+  _cam={kind:kind,shots:[],stream:null,busy:false}; const sc=document.getElementById('camScr'); sc.classList.add('show'); camUi();
+  try{ await camStart(); }catch(e){ camStop(); sc.classList.remove('show'); _cam=null; showToast('앱 안 카메라를 열지 못해 폰 카메라로 찍어요.'); nat(); } }
+async function camStart(){ let st=null; const base={width:{ideal:3840},height:{ideal:2160}};
+  try{ st=await navigator.mediaDevices.getUserMedia({audio:false,video:Object.assign({facingMode:{exact:'environment'}},base)}); }catch(e){ st=await navigator.mediaDevices.getUserMedia({audio:false,video:Object.assign({facingMode:{ideal:'environment'}},base)}); }
+  if(!_cam){ st.getTracks().forEach(t=>t.stop()); return; } _cam.stream=st; const v=document.getElementById('camVid'); v.srcObject=st; try{ await v.play(); }catch(e){} }
+function camStop(){ try{ if(_cam&&_cam.stream) _cam.stream.getTracks().forEach(t=>t.stop()); }catch(e){} if(_cam) _cam.stream=null; const v=document.getElementById('camVid'); if(v) v.srcObject=null; }
+function camUi(){ const n=_cam?_cam.shots.length:0; const th=document.getElementById('camThumb'); th.classList.toggle('on',n>0); th.innerHTML=n?'<b>'+n+'</b>':''; if(n) th.style.backgroundImage='url("'+_cam.shots[n-1].url+'")';
+  document.getElementById('camOk').disabled=!n; document.getElementById('camOk').textContent=n?('완료 ('+n+')'):'완료'; document.getElementById('camMsg').textContent=n?'':'책 페이지를 화면에 맞춰 찍어요'; }
+async function camShoot(){ if(!_cam||_cam.busy||!_cam.stream) return; _cam.busy=true; const fl=document.getElementById('camFlash'); fl.classList.add('on'); setTimeout(()=>fl.classList.remove('on'),60);
+  let blob=null; try{ const tr=_cam.stream.getVideoTracks()[0]; if(window.ImageCapture&&tr){ blob=await new ImageCapture(tr).takePhoto(); } }catch(e){ blob=null; }
+  if(!blob){ const v=document.getElementById('camVid'); const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92)); }
+  if(blob&&_cam){ const f=new File([blob],'photo.jpg',{type:'image/jpeg'}); _cam.shots.push({file:f,url:URL.createObjectURL(f)}); if(_cam.kind==='im'){ _cam.busy=false; camClose(true); return; } camUi(); }
+  if(_cam) _cam.busy=false; }
+function camClose(ok){ if(!_cam) return; const c=_cam; camStop(); document.getElementById('camScr').classList.remove('show'); _cam=null;
+  if(ok&&c.shots.length){ const fake={files:c.shots.map(x=>x.file),value:''}; if(c.kind==='im') imFiles(fake); else addPhotos(fake); }
+  else if(c.shots.length){ const put=()=>{ const fake={files:c.shots.map(x=>x.file),value:''}; if(c.kind==='im') imFiles(fake); else addPhotos(fake); }; askConfirm('찍은 사진 '+c.shots.length+'장을 넣을까요? 취소하면 사진은 버려져요.',put); } }
+function camNative(){ const c=_cam; const kind=c?c.kind:'ex'; if(c&&c.shots.length){ camClose(true); } else { camStop(); document.getElementById('camScr').classList.remove('show'); _cam=null; } setTimeout(()=>document.getElementById(kind==='im'?'imCam':'camInput').click(),c&&c.shots.length?400:0); }
+document.addEventListener('visibilitychange',()=>{ if(!_cam) return; if(document.hidden) camStop(); else camStart().catch(()=>{}); });
 function addPhotos(input){
   const files=Array.from(input.files||[]); input.value='';
   const push=f=>{ const p={file:f,url:URL.createObjectURL(f),ocr:true}; photos.push(p); shrinkPhoto(p); };
@@ -3622,7 +3674,7 @@ function renderPhotos(){
     };
     wrap.appendChild(d);
   });
-  if(photos.length){ const ad=document.createElement('div'); ad.className='thumb add'; ad.setAttribute('role','button'); ad.setAttribute('aria-label','사진 더 촬영'); ad.textContent='+'; ad.onclick=()=>document.getElementById('camInput').click(); wrap.appendChild(ad); }
+  if(photos.length){ const ad=document.createElement('div'); ad.className='thumb add'; ad.setAttribute('role','button'); ad.setAttribute('aria-label','사진 더 촬영'); ad.textContent='+'; ad.onclick=()=>camOpen('ex'); wrap.appendChild(ad); }
   const nck=photos.filter(p=>p.ocr).length, ob=document.getElementById('ocrBtn');
   { const eb=document.getElementById('engBtn'); if(eb) eb.style.display=photos.some(p=>p.done||p.kw)?'block':'none'; }
   { const ar=document.getElementById('aiExBtn'); if(ar){ ar.style.display=''; ar.classList.toggle('dim',!nck); ar.textContent=(nck?nck+'장 ':'')+'AI에 공유해 추출 ✦'; } }
@@ -5478,6 +5530,7 @@ function ieOnState(){
       const st=ev.state; gd=(st&&st.mrae==='guard')?(st.n||0):0;
       if(exiting){ if(gd>0) history.go(-gd); else history.back(); return; }
       if(fading){ guard(); return; }
+      if(_cam){ camClose(false); guard(); return; }
       { const ae=document.activeElement; const typing=ae&&(ae.isContentEditable||/^(INPUT|TEXTAREA)$/.test(ae.tagName)); if(typing&&(kbNow()||Date.now()-(window._kbDownAt||0)<600)){ try{ ae.blur(); }catch(e){} guard(); return; } }
       const prevArmed=(armed>(window._navAt||0))?armed:0; armed=0;
       const open=document.querySelector('.modal-bg.show');
@@ -5650,7 +5703,7 @@ function renderSearchScreen(){
 function tabSearch(){ tabGo('search'); setTimeout(()=>{const i=document.getElementById('searchInput'); if(i) i.focus();},80); }
 
 /* ---------- 버전 · 업데이트 확인 ---------- */
-const APP_VERSION='2026.11.28-48';
+const APP_VERSION='2026.11.28-49';
 let updateAvail=false;
 let latestVer='';
 function pendingState(){
