@@ -75,62 +75,13 @@ AI에게 요약을 맡기고 끝내는 대신, **내가 고른 문장을 더 깊
 
 **A sentence from today's reading, nourishment for who you will become**
 
-A reading archive for photographing passages from books, shaping them like a printed page and keeping them in a library of your own
+A reading archive for photographing passages from books, shaping them like a printed page and keeping them in a library of your own. Say the name aloud and you hear *mirae* (미래), the Korean word for "future." The app is in Korean.
 
-### 👉 [Try it now](https://sungeuntak-byte.github.io/MRAe/)
+- **Passages you will want to read again**: rejoin lines broken in the scan, then set headings, paragraphs and typefaces like a book
+- **Organized like a well-kept notebook**: shelf → book → passage, with a table of contents for every book
+- **Ask AI from the sentence itself**: the text and its source go along together, and the answer you paste back keeps its formatting as a note
 
-The app is in Korean. Open it on your phone and add it to your home screen to use it like an app.
-
-## Where did all those underlined sentences go?
-
-The lines that move us fade soon after we close the book. Photos of them get buried in the camera roll. Copied into a notes app, they arrive with broken lines and lose the shape that made them a pleasure to read.
-
-MRAe does more than collect passages. **It gives them a form you will want to read again.**
-
-## Written MRAe, read "mirae"
-
-Say the name aloud and you hear *mirae* (미래), the Korean word for **future**. That was the intention from the start: that a sentence read today might **nourish the person you are becoming.**
-
-Each letter carries a meaning too.
-
-- **M**y **R**eading **A**rchive: a library of the sentences you chose
-- **e** for Everywhere: open it wherever you are
-- **e** for Evolving: it grows as your thoughts are added
-
-Here you keep what you read yesterday, return to it today and look ahead to tomorrow.
-
-## Editing that makes a passage read like a book
-
-- **Structure**: headings and subheadings make long passages clear at a glance
-- **Comfortable paragraphs**: set alignment, indents, spacing and typeface paragraph by paragraph
-- **Clean line breaks**: lines broken in the scan are joined back into paragraphs
-- **Marks that matter**: highlight, bold, underline or star the sentences you want to keep
-- **Pictures and captions**: place images within the text
-
-Press and hold to select some text, and the tools you need appear.
-
-## Organized like a single, well-kept notebook
-
-- **Shelf → book → passage**: passages gather under their book, and books stand on your shelves
-- **A table of contents** for the passages in every book
-- **Merge**: join passages you copied in parts, and the page numbers follow
-- **Collected views**: read only your notes, highlights or key sentences
-- **Export to Word**, with the source you saved
-
-## A reading notebook for the age of AI
-
-The aim is not to let AI summarize a book for you. It is **to read the sentences you chose more deeply.**
-
-- **Ask from the sentence itself**: select some text and tap "AI" to ask about a word, the context or the background, or to ask your own question. The text and its source go along with it.
-- **Many photos at once**: send photos of pages to an AI to turn them into text. Each one is numbered, so you are told if a page is missing.
-- **Answers become notes**: paste a reply and its headings, lists and bold text are kept
-- **Your choice of AI**: set the one you use, and it opens directly from then on
-
-## Good to know
-
-- Your passages and photos are stored **only on your phone**. There is no sign-up. Selected text or photos go to your chosen AI only when you use an AI feature yourself.
-- Changing phones or clearing browser data can erase your records, so please back them up from time to time.
-- Please use saved passages for personal, non-commercial purposes, and credit the author and title when you share them.
+Passages and photos are stored only on your phone, and there is no sign-up. Selected text or photos go to the AI you chose only when you use an AI feature yourself.
 
 </details>
 
