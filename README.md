@@ -1,22 +1,21 @@
 # MRAe 미래
 
-한국어 | [English](#english)
-
 **책에서 만난 한 문장을, 미래의 나에게 밑거름으로**
 
-책 속 글귀를 찍고, 책처럼 다듬고, 내 서재에 가지런히 모으는 독서 아카이브
+책 속 글귀를 찍고, 책처럼 다듬고, 내 서재에 가지런히 모으는 독서 아카이브입니다. MRAe(**M**y **R**eading **A**rchive)라 쓰고 「미래」라 읽습니다.
+
+- **다시 읽고 싶은 모양으로**: 사진에서 옮기며 끊긴 줄을 잇고, 제목·문단·글꼴을 책처럼 다듬습니다.
+- **한 권의 노트처럼**: 책장 → 책 → 발췌문으로 모이고, 책마다 목차가 생깁니다.
+- **고른 문장에서 바로 AI에게**: 글과 출처가 함께 전해지고, 받은 답은 모양 그대로 내 노트가 됩니다.
 
 ### 👉 [지금 바로 써 보기](https://sungeuntak-byte.github.io/MRAe/)
 
-휴대폰에서 열고 홈 화면에 추가하면 앱처럼 쓸 수 있습니다.
+가입이 없고, 글과 사진은 내 휴대폰 안에만 저장됩니다. 휴대폰에서 열고 홈 화면에 추가하면 앱처럼 쓸 수 있습니다.
 
-## 밑줄 친 문장은 다 어디로 갔을까
+<details>
+<summary><b>이름에 담은 뜻</b></summary>
 
 책을 읽다 마음에 새긴 글귀는 책장을 덮으면 금세 잊힙니다. 사진으로 찍어 두어도 앨범 속에 묻히고, 메모장에 옮기면 줄이 끊기고 모양이 흐트러져 다시 읽고 싶지 않습니다.
-
-MRAe는 글귀를 **모으는 데서 그치지 않고, 다시 읽고 싶은 모양으로 다듬어 줍니다.**
-
-## MRAe라 쓰고, 「미래」라 읽습니다
 
 이름을 소리 내어 읽으면 **미래**가 됩니다. 일부러 그렇게 지었습니다. 오늘 읽은 한 문장이 **미래의 나를 자라게 하는 밑거름**이 되기를 바랐기 때문입니다.
 
@@ -28,7 +27,12 @@ MRAe는 글귀를 **모으는 데서 그치지 않고, 다시 읽고 싶은 모�
 
 지난날 읽은 글을 쌓아 두는 곳에서, 오늘 다시 읽으며 미래를 내다봅니다.
 
-## 책처럼 다듬는 편집
+</details>
+
+<details>
+<summary><b>할 수 있는 것</b></summary>
+
+**책처럼 다듬는 편집**
 
 - **글의 뼈대**: 대제목과 소제목을 넣어 긴 글도 한눈에 들어옵니다.
 - **읽기 편한 문단**: 정렬, 들여쓰기, 문단 사이 간격, 글꼴을 문단마다 고릅니다.
@@ -38,7 +42,7 @@ MRAe는 글귀를 **모으는 데서 그치지 않고, 다시 읽고 싶은 모�
 
 글자를 길게 눌러 고르면 필요한 도구가 바로 나타납니다.
 
-## 한 권의 노트처럼 정리
+**한 권의 노트처럼 정리**
 
 - **책장 → 책 → 발췌문**: 글귀가 책별로 모이고, 책은 책장에 꽂힙니다.
 - **발췌 목차**: 책마다 발췌문의 목차가 있어 원하는 글을 바로 찾습니다.
@@ -46,7 +50,7 @@ MRAe는 글귀를 **모으는 데서 그치지 않고, 다시 읽고 싶은 모�
 - **모아 보기**: 메모와 하이라이트, 핵심 문장만 따로 모아 읽습니다.
 - **Word로 내려받기**: 저장해 둔 출처와 함께 문서로 옮깁니다.
 
-## AI 시대의 독서 노트
+**AI와 함께 읽기**
 
 AI에게 요약을 맡기고 끝내는 대신, **내가 고른 문장을 더 깊이 읽는 데** AI를 씁니다.
 
@@ -55,21 +59,19 @@ AI에게 요약을 맡기고 끝내는 대신, **내가 고른 문장을 더 깊
 - **AI의 답도 내 노트로**: 답을 붙여 넣으면 제목, 목록, 굵은 글씨가 그대로 살아납니다.
 - **AI는 내가 선택**: 늘 쓰는 AI를 한 번 정해 두면 다음부터 바로 이어집니다.
 
-## 알아 두실 점
+</details>
+
+<details>
+<summary><b>알아 두실 점</b></summary>
 
 - 모든 글과 사진은 **내 휴대폰 안에만** 저장됩니다. 가입이 없습니다. AI 기능을 직접 누를 때만 고른 글이나 사진이 선택한 AI로 전해집니다.
 - 휴대폰을 바꾸거나 브라우저 데이터를 지우면 기록이 사라질 수 있으니 가끔 백업해 두시는 편이 좋습니다.
 - 저장한 글은 개인적·비상업적 용도로만 쓰고, 외부에 나눌 때는 저자와 도서명을 꼭 밝혀 주세요.
 
----
+</details>
 
-Developed by TSE with Claude
-
----
-
-<a id="english"></a>
-
-# MRAe
+<details>
+<summary><b>English</b></summary>
 
 **A sentence from today's reading, nourishment for who you will become**
 
@@ -129,6 +131,8 @@ The aim is not to let AI summarize a book for you. It is **to read the sentences
 - Your passages and photos are stored **only on your phone**. There is no sign-up. Selected text or photos go to your chosen AI only when you use an AI feature yourself.
 - Changing phones or clearing browser data can erase your records, so please back them up from time to time.
 - Please use saved passages for personal, non-commercial purposes, and credit the author and title when you share them.
+
+</details>
 
 ---
 
